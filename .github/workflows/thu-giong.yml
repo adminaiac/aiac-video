@@ -1,0 +1,40 @@
+name: Thử giọng
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  doc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { k: nu-kich, m: 'A young Vietnamese woman, warm clear storyteller voice, very expressive and dramatic, building suspense, moderate pace' }
+          - { k: nam-kich, m: 'A Vietnamese man in his thirties, documentary narrator, very expressive and dramatic, building suspense, moderate pace' }
+          - { k: nu-vui, m: 'A cheerful young Vietnamese woman, friendly and lively, smiling, talking to a close friend, emotional intonation, moderate pace' }
+          - { k: nam-vui, m: 'A friendly Vietnamese man, energetic and warm, talking to a close friend, emotional intonation, moderate pace' }
+    steps:
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3
+          free -g
+      - env: { K: '${{ matrix.k }}', M: '${{ matrix.m }}' }
+        run: |
+          cat > a.py <<'X'
+          import os, time, soundfile as sf
+          from voxcpm import VoxCPM
+          t = time.time(); m = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False, device='cpu'); print('nạp', round(time.time() - t), 's', flush=True)
+          T = 'Khoan giao hàng đã! Cùng một món hàng, giao ngày ba mươi mốt tháng mười hai, hay mùng hai tháng một, tiền thuế có thể khác nhau hoàn toàn. Đến hết năm nay, nhiều mặt hàng vẫn đang được giảm thuế, chỉ còn tám phần trăm. Nhưng, chỉ qua một đêm thôi, mức thuế sẽ trở lại mười phần trăm!'
+          for i in (1, 2):
+              t = time.time(); a = m.generate(text='(' + os.environ['M'] + ')' + T, cfg_value=2.0, inference_timesteps=10); r = m.tts_model.sample_rate
+              sf.write(f"{os.environ['K']}-{i}.wav", a, r); print('bản', i, 'dài', round(len(a) / r, 1), 's, đọc mất', round(time.time() - t), 's', flush=True)
+          X
+          python a.py
+          for f in $K-*.wav; do ffmpeg -v error -i $f -b:a 128k ${f%.wav}.mp3; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'giong-${{ matrix.k }}', path: '*.mp3', retention-days: 5 }
