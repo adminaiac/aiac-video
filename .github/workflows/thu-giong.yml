@@ -5,36 +5,21 @@ permissions:
 jobs:
   lam:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { k: K4, chia: '1', cfg: '2' }
-          - { k: K5, chia: '1', cfg: '2.6' }
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - run: |
-          cp lam-lai-T1.json viec.json
-          sudo apt-get update -qq && sudo apt-get install -y -qq libsndfile1 > /dev/null
-          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q voxcpm==2.0.3 'transformers<5'
-      - if: matrix.k != 'TEN'
-        env: { CHIA: '${{ matrix.chia }}', CFG: '${{ matrix.cfg }}' }
-        run: python doc-dong.py
-      - if: matrix.k == 'TEN'
+      - env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
         run: |
-          cat > ten.py <<'X'
-          import torch, soundfile as sf, numpy as np
-          from voxcpm import VoxCPM
-          v = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False, device='cpu'); r = v.tts_model.sample_rate
-          for i, t in enumerate(['A, I, A, Xê', 'A. I. A. C.', 'a i a xê', 'a, y, a, xê', 'A I A C', 'ây ai ây xi']):
-              for l in (1, 2):
-                  torch.manual_seed(l); sf.write(f'loi_{i}{l}.wav', np.asarray(v.generate(text='(warm, sincere, speaking slowly and clearly)Chưa chắc thì gọi ' + t + ', để được tư vấn nhé!', reference_wav_path='giong.wav', cfg_value=2.0, inference_timesteps=10, retry_badcase_max_times=1)), r); print(i, l, t, flush=True)
-          X
-          python ten.py
+          [ -n "$ELEVENLABS_API_KEY" ] || { echo "Chưa có mã ELEVENLABS_API_KEY trong Secrets"; exit 1; }
+          cp lam-lai-T1.json viec.json
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q faster-whisper soundfile numpy
+          python giong.py
+      - run: node dung.mjs
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'giong-${{ matrix.k }}', path: 'loi_*.wav', retention-days: 5 }
+        with: { name: video-T1, path: "video.mp4\nloi_*.wav", retention-days: 5 }

@@ -23,11 +23,19 @@ jobs:
         uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - if: steps.lay.outputs.co == '1'
+        env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
-          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q voxcpm==2.0.3 'transformers<5'
-          python doc.py
+          if [ -n "$ELEVENLABS_API_KEY" ]; then
+            pip install -q faster-whisper soundfile numpy
+            python giong.py
+          else
+            pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
+            pip install -q voxcpm==2.0.3 'transformers<5'
+            python doc.py
+          fi
+      - if: steps.lay.outputs.co == '1'
+        run: |
           node dung.mjs
           node may.mjs nop
       # GitHub tắt lịch chạy của kho công khai sau 60 ngày không có thay đổi, nên mỗi 30 ngày ghi lại một dòng
