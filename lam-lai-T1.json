@@ -1,0 +1,128 @@
+{
+ "ma": "T1",
+ "cu": "Điều 104 Bộ luật Lao động 2019; Luật Thuế thu nhập cá nhân",
+ "canh": [
+  {
+   "kieu": "mo",
+   "dau": "Thưởng Tết 2027",
+   "so": "Không thưởng, sai luật?",
+   "phu": "Câu trả lời làm nhiều người bất ngờ",
+   "hang": [],
+   "loi": "Tết này công ty không thưởng, có sai luật không? Câu trả lời làm nhiều người bất ngờ đó!"
+  },
+  {
+   "kieu": "bang",
+   "dau": "Điều 104 Bộ luật Lao động",
+   "so": "Không bắt buộc",
+   "phu": "Thưởng hay không do công ty quyết định",
+   "sau": {
+    "dau": "Nhưng có một điều kiện",
+    "so": "Đã hứa thì phải thưởng",
+    "phu": "Hứa trong hợp đồng hoặc quy chế thưởng",
+    "khi": "Nếu hợp đồng"
+   },
+   "giay": "Thưởng Tết",
+   "hang": [
+    {
+     "t": "Luật có bắt buộc?",
+     "g": "Không bắt buộc",
+     "khi": "Luật không"
+    },
+    {
+     "t": "Hợp đồng, quy chế đã hứa",
+     "g": "Phải thưởng",
+     "do": 1,
+     "khi": "hợp đồng"
+    }
+   ],
+   "loi": "Luật không bắt buộc công ty phải thưởng Tết. Khoan vội buồn! Nếu hợp đồng hay quy chế đã hứa thưởng, thì phải thưởng đúng như đã hứa."
+  },
+  {
+   "kieu": "doi",
+   "dau": "Được trừ trước khi tính thuế",
+   "so": "",
+   "phu": "",
+   "haiXanh": 1,
+   "hang": [
+    {
+     "t": "BẢN THÂN",
+     "g": "15,5 triệu",
+     "p": "Mỗi tháng",
+     "khi": "mười lăm"
+    },
+    {
+     "t": "MỖI NGƯỜI PHỤ THUỘC",
+     "g": "6,2 triệu",
+     "p": "Mỗi tháng",
+     "khi": "sáu triệu"
+    }
+   ],
+   "loi": "Còn thuế thì sao? Thưởng được cộng với lương. Nhưng bạn được trừ trước mười lăm triệu rưỡi cho mình, và sáu triệu hai cho mỗi người phụ thuộc.",
+   "truoc": {
+    "dau": "Thuế thu nhập cá nhân",
+    "so": "Thưởng cộng với lương",
+    "phu": "Tính chung trong tháng nhận thưởng"
+   }
+  },
+  {
+   "kieu": "bang",
+   "nen": "do",
+   "nhan": "Ví dụ một tháng",
+   "dau": "Lương 15,5 + thưởng 10 triệu",
+   "so": "Thuế 500.000 đồng",
+   "phu": "Phần tính thuế 10 triệu × 5%",
+   "khi": "Tháng đó",
+   "hang": [
+    {
+     "t": "Lương sau bảo hiểm",
+     "g": "15,5 triệu",
+     "khi": "mười lăm"
+    },
+    {
+     "t": "Thưởng Tết",
+     "g": "10 triệu",
+     "khi": "thưởng thêm"
+    },
+    {
+     "t": "Người phụ thuộc",
+     "g": "Chưa có",
+     "khi": "chưa có"
+    }
+   ],
+   "loi": "Ví dụ, lương mười lăm triệu rưỡi sau bảo hiểm, thưởng thêm mười triệu, chưa có người phụ thuộc. Tháng đó tạm trừ thuế năm trăm nghìn thôi!"
+  },
+  {
+   "kieu": "ds",
+   "nhan": "Chủ doanh nghiệp",
+   "dau": "Nhớ 3 việc",
+   "so": "",
+   "phu": "",
+   "hang": [
+    {
+     "t": "Công khai quy chế thưởng",
+     "g": "",
+     "khi": "Công khai"
+    },
+    {
+     "t": "Ghi rõ điều kiện được thưởng",
+     "g": "",
+     "khi": "Ghi rõ"
+    },
+    {
+     "t": "Khấu trừ thuế ngay khi chi",
+     "g": "",
+     "khi": "khấu trừ"
+    }
+   ],
+   "loi": "Chủ doanh nghiệp nhớ ba việc nha. Công khai quy chế thưởng. Ghi rõ điều kiện được thưởng. Và khấu trừ thuế ngay khi chi."
+  },
+  {
+   "kieu": "cuoi",
+   "dau": "Gửi cho đồng nghiệp cùng biết",
+   "so": "",
+   "phu": "",
+   "hang": [],
+   "loi": "Gửi video này cho đồng nghiệp cùng biết nhé! Chưa chắc thì gọi AIAC, 0914 881 612."
+  }
+ ]
+}
