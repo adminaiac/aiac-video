@@ -12,14 +12,14 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
         run: |
-          [ -n "$ELEVENLABS_API_KEY" ] || { echo "Chưa có mã ELEVENLABS_API_KEY trong Secrets"; exit 1; }
-          cp lam-lai-T1.json viec.json
+          [ -n "$GEMINI_API_KEY" ] || { echo "Chưa có mã GEMINI_API_KEY trong Secrets"; exit 1; }
+          cp lam-lai-T2.json viec.json
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
           pip install -q faster-whisper soundfile numpy
-          python giong.py
+          python google_doc.py
       - run: node dung.mjs
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: video-T1, path: "video.mp4\nloi_*.wav", retention-days: 5 }
+        with: { name: video-T2, path: "video.mp4\nloi_*.wav", retention-days: 5 }
