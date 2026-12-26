@@ -19,8 +19,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
-          pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
-          pip install -q voxcpm==2.0.3
+          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3 'transformers<5'
           free -g
       - env: { K: '${{ matrix.k }}', M: '${{ matrix.m }}' }
         run: |
