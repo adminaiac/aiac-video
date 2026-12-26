@@ -1,0 +1,7 @@
+// Nói chuyện với máy chủ AIAC. Danh tính là chữ ký GitHub cấp cho riêng lượt chạy này, không có khóa nào lưu trong kho mã.
+import fs from 'node:fs';
+const MAY = process.env.MAY, viec = process.argv[2];
+const the = async () => { const r = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=aiac-video', { headers: { Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } }); if (!r.ok) throw Error('Không lấy được chữ ký GitHub: ' + r.status); return (await r.json()).value; };
+const goi = async x => { let loi; for (let i = 0; i < 3; i++) { try { const r = await fetch(MAY, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ gh: await the(), ...x }), signal: AbortSignal.timeout(300000) }), t = await r.text(); let j; try { j = JSON.parse(t); } catch { throw Error('Máy chủ trả lời lạ, mã ' + r.status); } if (!j.ok) { const e = Error(j.msg); e.dung = 1; throw e; } return j; } catch (e) { loi = e; if (e.dung) break; await new Promise(k => setTimeout(k, 15000)); } } throw loi; };
+if (viec === 'lay') { const { viec: v } = await goi({ l: 'viec' }); if (v) fs.writeFileSync('viec.json', JSON.stringify(v)); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'co=' + (v ? 1 : 0) + '\n'); console.log(v ? 'Có video cần làm.' : 'Tuần này chưa cần làm thêm video.'); }
+else { const v = JSON.parse(fs.readFileSync('viec.json')); await goi({ l: 'nop', ma: v.ma, b: fs.readFileSync('video.mp4').toString('base64') }); console.log('Đã đưa video vào tab Duyệt.'); }
