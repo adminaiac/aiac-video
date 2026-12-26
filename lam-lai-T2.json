@@ -1,0 +1,118 @@
+{
+ "ma": "T2",
+ "cu": "Điều 98, Điều 107, Điều 112 Bộ luật Lao động 2019",
+ "canh": [
+  {
+   "kieu": "mo",
+   "dau": "Đi làm ngày Tết",
+   "so": "Lương gấp mấy lần?",
+   "phu": "Coi chừng nhận thiếu mà không biết",
+   "hang": [],
+   "loi": "Tết này công ty gọi đi làm, lương được gấp mấy lần? Coi chừng nhận thiếu mà không biết!"
+  },
+  {
+   "kieu": "bang",
+   "dau": "Điều 112 Bộ luật Lao động",
+   "so": "Nghỉ Tết 5 ngày",
+   "phu": "Tết Âm lịch, hưởng nguyên lương",
+   "giay": "Nghỉ Tết",
+   "hang": [
+    {
+     "t": "Tết Âm lịch",
+     "g": "5 ngày",
+     "khi": "năm ngày"
+    },
+    {
+     "t": "Tiền lương",
+     "g": "Vẫn đủ",
+     "do": 1,
+     "khi": "hưởng nguyên"
+    }
+   ],
+   "loi": "Tết Âm lịch, bạn được nghỉ năm ngày, hưởng nguyên lương. Ở nhà ăn Tết, lương vẫn đủ!"
+  },
+  {
+   "kieu": "bang",
+   "nen": "xanh",
+   "dau": "Điều 98 Bộ luật Lao động",
+   "so": "Ít nhất 300%",
+   "phu": "Chưa kể tiền lương ngày Tết",
+   "giay": "Đi làm Tết",
+   "hang": [
+    {
+     "t": "Tiền làm ngày Tết",
+     "g": "Từ 300%",
+     "do": 1,
+     "khi": "ba trăm"
+    },
+    {
+     "t": "Lương ngày Tết",
+     "g": "Tính riêng",
+     "khi": "chưa kể"
+    }
+   ],
+   "loi": "Còn đi làm thì sao? Công ty phải trả thêm ít nhất ba trăm phần trăm, chưa kể tiền lương ngày Tết."
+  },
+  {
+   "kieu": "bang",
+   "nen": "do",
+   "nhan": "Ví dụ đi làm 1 ngày Tết",
+   "dau": "Lương ngày 500.000 đồng",
+   "so": "Ít nhất 2.000.000 đồng",
+   "phu": "1.500.000 + 500.000 đồng",
+   "khi": "tổng cộng",
+   "hang": [
+    {
+     "t": "Lương một ngày",
+     "g": "500.000",
+     "khi": "năm trăm"
+    },
+    {
+     "t": "Làm ngày Tết: 300%",
+     "g": "1.500.000",
+     "khi": "Đi làm"
+    },
+    {
+     "t": "Lương ngày Tết",
+     "g": "500.000",
+     "khi": "ngày Tết"
+    }
+   ],
+   "loi": "Ví dụ, lương một ngày năm trăm nghìn. Đi làm một ngày Tết, tổng cộng ít nhất hai triệu đồng!"
+  },
+  {
+   "kieu": "ds",
+   "nhan": "Chủ doanh nghiệp",
+   "dau": "Nhớ 3 việc",
+   "so": "",
+   "phu": "",
+   "hang": [
+    {
+     "t": "Hỏi ý người lao động trước",
+     "g": "",
+     "khi": "Hỏi ý"
+    },
+    {
+     "t": "Chấm công riêng ngày Tết",
+     "g": "",
+     "khi": "Chấm công"
+    },
+    {
+     "t": "Ghi rõ trên bảng lương",
+     "g": "",
+     "khi": "Ghi rõ"
+    }
+   ],
+   "loi": "Chủ doanh nghiệp nhớ ba việc nha. Hỏi ý người lao động trước. Chấm công riêng ngày Tết. Ghi rõ trên bảng lương."
+  },
+  {
+   "kieu": "cuoi",
+   "dau": "Gửi cho người sắp trực Tết",
+   "so": "",
+   "phu": "",
+   "hang": [],
+   "loi": "Gửi cho người sắp trực Tết nhé! Chưa chắc thì gọi AIAC, 0914 881 612."
+  }
+ ],
+ "hinh": 1
+}
