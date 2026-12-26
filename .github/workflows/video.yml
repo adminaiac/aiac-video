@@ -10,7 +10,7 @@ concurrency: video
 jobs:
   lam:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     env:
       MAY: https://script.google.com/macros/s/AKfycbxPt7KYSufmCNCvLloiLLg-6Ob9khZx89l39YDNjrAGAWBdhfaiV7s5_akLLT8QjNTR/exec
     steps:
@@ -23,12 +23,10 @@ jobs:
         uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - if: steps.lay.outputs.co == '1'
-        uses: actions/cache@v4
-        with: { path: ~/.cache/huggingface, key: giong-3.9.1 }
-      - if: steps.lay.outputs.co == '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
-          pip install -q vieneu==3.9.1
+          pip install -q torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3 'transformers<5'
           python doc.py
           node dung.mjs
           node may.mjs nop
