@@ -10,10 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { k: K1, chia: '0', cfg: '2' }
-          - { k: K2, chia: '1', cfg: '2' }
-          - { k: K3, chia: '1', cfg: '3' }
-          - { k: TEN, chia: '1', cfg: '2' }
+          - { k: K4, chia: '1', cfg: '2' }
+          - { k: K5, chia: '1', cfg: '2.6' }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -25,7 +23,7 @@ jobs:
           pip install -q voxcpm==2.0.3 'transformers<5'
       - if: matrix.k != 'TEN'
         env: { CHIA: '${{ matrix.chia }}', CFG: '${{ matrix.cfg }}' }
-        run: python doc-thu.py
+        run: python doc-dong.py
       - if: matrix.k == 'TEN'
         run: |
           cat > ten.py <<'X'
