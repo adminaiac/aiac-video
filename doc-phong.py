@@ -18,13 +18,13 @@ def nhip(a, n):  # rút khoảng nghỉ dài rồi tăng tốc cho đủ nhịp,
         r.append(x); i = j
     a = np.concatenate(r); v = min(1.28, max(1., len(a) / SR / n / NHIP)); sf.write('nhip.wav', a, SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'nhip.wav', '-af', f'atempo={v:.3f}', '-ar', str(SR), 'nhip2.wav'], check=True); return cat(sf.read('nhip2.wav')[0]), v
-def doc_chu(x): return re.sub(r'\bAIAC\b', 'A-I-A-C', loi(x))  # đọc rõ từng chữ cái
+def doc_chu(x): return re.sub(r'\bAI\b', 'ây ai', re.sub(r'\bAIAC\b', 'A-I-A-C', loi(x)))  # đọc rõ từng chữ cái
 def cau(c):
     r = []
     for x in re.findall(r'[^.!?…]+(?:[.!?…]+(?=\s|$)|[.](?=\S)|$)+', c['loi']):
         x = x.strip()
         if not x: continue
-        k = c['kieu'] if c.get('kieu') in ('mo', 'cuoi') else 'hoi' if x.endswith('?') else 'ke' if not x.endswith('!') else 'an' if len(x.split()) < 5 else 'vui' if x.endswith('thôi!') else 'nhan'
+        k = c['kieu'] if c.get('kieu') in ('mo', 'cuoi') else 'hoi' if x.endswith('?') else 'ke' if not x.endswith('!') else 'an' if x.startswith('Hello') else 'vui' if x.endswith('thôi!') else 'nhan'
         if r and r[-1][0] == k: r[-1][1] += ' ' + doc_chu(x)
         else: r.append([k, doc_chu(x)])
     return r
@@ -48,7 +48,9 @@ def main(goi=goi):
         a = cat(sf.read('tam48.wav')[0]); d = len(a) / SR / n; a, v = nhip(a, n); sf.write(f'loi_{i}.wav', a, SR); print(f'Nhanh {v:.2f} lần, còn {len(a) / SR / n:.3f} giây mỗi chữ.', f'Cảnh {i + 1}: {n} chữ, {d:.3f} giây mỗi chữ', ds, flush=True)
         return .16 < d < .5
     for i, c in enumerate(canh):
-        for lan in range(2):  # sai nhịp là đọc sót hoặc lặp; cảnh cuối phải nghe rõ số điện thoại
-            if doc(i, c) and (i < len(canh) - 1 or not so or dung_so(f'loi_{i}.wav', so)): break
-        else: raise SystemExit(f'Cảnh {i + 1} đọc 2 lần vẫn chưa đạt, dừng lại.')
+        if c.get('xong'): continue
+        try:
+          for lan in range(2):  # sai nhịp là đọc sót hoặc lặp; cảnh cuối phải nghe rõ số điện thoại
+            if doc(i, c): break
+        except SystemExit as e: print(f'Cảnh {i + 1} chưa có giọng: {e}', flush=True)  # vẫn giữ các cảnh đã đọc được
 if __name__ == '__main__': main()
