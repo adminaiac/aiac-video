@@ -1,5 +1,8 @@
 name: Đọc lời Chuyện nhà chị Tư
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      tep: { description: 'Tệp lời', default: 'loi-tap-1.json' }
 permissions:
   contents: read
 jobs:
@@ -10,12 +13,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', TEP: '${{ inputs.tep }}' }
         run: |
           [ -n "$GEMINI_API_KEY" ] || { echo "Chưa có mã GEMINI_API_KEY trong Secrets"; exit 1; }
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
           pip install -q faster-whisper soundfile numpy
-          python doc-chuyen.py
+          python doc-chuyen.py "$TEP"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: giong-chuyen, path: "cau_*\ngoc_*.wav", retention-days: 5 }
