@@ -1,0 +1,25 @@
+name: Dựng thử Bản tin AIAC
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: node bantin/viet.mjs
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q faster-whisper soundfile numpy
+          python google_doc.py
+      - run: node dung.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: thu-ban-tin, path: "viec.json\nvideo.mp4", retention-days: 14 }
