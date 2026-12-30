@@ -1,6 +1,6 @@
 // node viet.mjs : viec.json (nội dung lấy từ bài chị đã duyệt) -> phim.json (kịch bản một tập Chuyện nhà chị Tư)
 // Viết, tự chê, viết lại, soát luật. Không đạt thì dừng, sáng mai chạy lại. Mỗi con số về luật phải có trong viec.json.
-import fs from "node:fs";
+import fs from "node:fs"; import { hoi } from '../may-viet.mjs';
 const doc = f => JSON.parse(fs.readFileSync(f, 'utf8')), V = doc('viec.json'), TH = doc('tinh-huong.json').ds, SO = fs.existsSync('so.json') ? doc('so.json') : { tap: [] };
 export const NEN = ['kho', 'phong', 'nha', 'duong', 'quan', 'cho', 'tiec', 'dem'], CAM = ['', 'giay', 'hopdong', 'tien', 'dienthoai', 'banh', 'vali', 'micro', 'denpin'], MAT = ['thuong', 'gian', 'soc', 'vui', 'lo'], LOAI = ['mo', 'thuong', 'ruot', 'goi', 'dung', 'viec', 'ket', 'moi'], AI = ['tu', 'ba', 'na', 'an', 'khach'];
 const chuan = s => String(s).normalize('NFC').toLowerCase().replace(/[“”"'‘’.,;:!?…()\-–]/g, ' ').replace(/\s+/g, ' ').trim(), tieng = s => chuan(s).split(' ').filter(Boolean).length;
@@ -55,18 +55,6 @@ const MAU = `Trả về đúng một JSON:
 - cam (đồ cầm): ${CAM.filter(Boolean).join(', ')} hoặc bỏ trống. mat: ${MAT.join(', ')}. ai: ${AI.join(', ')}.
 - 7 đến 11 cảnh, mỗi cảnh 1 đến 3 người, 1 đến 3 câu thoại; ai nói thì phải có trong nguoi.`;
 const NAY = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date());
-const G = 'https://generativelanguage.googleapis.com/v1beta/', H = { 'x-goog-api-key': (process.env.GEMINI_API_KEY || '').trim(), 'Content-Type': 'application/json' }, nghi = ms => new Promise(r => setTimeout(r, ms));
-let MAY = [];
-async function hoi(heThong, noi, nong = 1) {
-  if (!MAY.length) { const r = await fetch(G + 'models?pageSize=1000', { headers: H }); if (!r.ok) throw Error('Google báo lỗi ' + r.status); MAY = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(m => /^gemini-[\d.]+-flash$/.test(m)).sort((a, b) => parseFloat(b.slice(7)) - parseFloat(a.slice(7))); console.log('Máy viết:', MAY.join(', ')); if (!MAY.length) throw Error('Không có máy viết nào.'); }
-  let loi; for (const m of MAY.slice(0, 3)) for (let i = 0; i < 3; i++) {
-    try {
-      const r = await fetch(`${G}models/${m}:generateContent`, { method: 'POST', headers: H, signal: AbortSignal.timeout(240000), body: JSON.stringify({ systemInstruction: { parts: [{ text: heThong }] }, contents: [{ role: 'user', parts: [{ text: noi }] }], generationConfig: { temperature: nong, responseMimeType: 'application/json' } }) });
-      if (!r.ok) { loi = Error(`${m} báo lỗi ${r.status}: ` + (await r.text()).slice(0, 200)); console.log(loi.message); if (r.status === 404 || r.status === 400) break; await nghi(r.status === 429 ? 60000 : 20000); continue; }
-      const t = ((await r.json()).candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join(''); return JSON.parse(t.replace(/^```(json)?|```$/g, ''));
-    } catch (e) { loi = e; console.log(m, e.message); await nghi(8000); }
-  } throw loi;
-}
 async function main() {
   const dung = new Set(SO.tap.map(x => x.tinh_huong)), con = TH.filter(x => !dung.has(x.id)), ds = (con.length >= 4 ? con : TH), so = (SO.tap.at(-1)?.so || 0) + 1;
   const truoc = SO.tap.slice(-6).map(x => `Tập ${x.so} "${x.ten}": ${x.tom_tat || ''}`).join('\n'), bo = SO.tap.at(-1)?.bo_lung;
