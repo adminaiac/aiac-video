@@ -14,7 +14,7 @@ async function lay() {
   for (const u of ds.slice(0, 24)) { const p = await fetch(WEB + u); if (!p.ok) continue; const b = tach(await p.text()); if (b.t && b.nd.length > 300 && b.ngay >= tu && b.ngay <= den) r.push({ ...b, u }); } return r;
 }
 const soTrong = s => [...String(s).matchAll(/\d[\d.,/]*\s*(?:%|triệu|tỷ|tỉ|nghìn|đồng|lần)|\d+(?:[.,/]\d+)*/giu)].map(m => m[0].replace(/[.,/]+$/, '').replace(/\s+/g, ' ').trim());
-function coSo(k, kho) { const m = k.match(/^([\d.,/]+)\s*(\D*)$/), n = m[1].replace(/[.,/]+$/, ''), d = m[2].trim().toLowerCase(), e = n.split('/').map(x => /^\d+$/.test(x) ? '0?' + +x : x.replace(/[.]/g, '\\.')).join('/'); return new RegExp('(?<![\\d.,/])' + e + (d ? '\\s*' + d.replace('tỉ', 'tỷ') : '(?![\\d])'), 'iu').test(kho); }
+function coSo(k, kho) { const m = k.match(/^([\d.,/]+)\s*(\D*)$/), n = m[1].replace(/[.,/]+$/, ''), d = m[2].trim().toLowerCase().replace(/^đồng$/, /\d[.]\d{3}/.test(n) ? '' : 'đồng'), e = n.split('/').map(x => /^\d+$/.test(x) ? '0?' + +x : x.replace(/[.]/g, '\\.')).join('/'); return new RegExp('(?<![\\d.,/])' + e + (d ? '\\s*' + d.replace('tỉ', 'tỷ') : '(?![\\d])'), 'iu').test(kho); }
 export function soat(p, kho) {
   const l = [], c = p.canh || [], lo = s => l.push(s), K = chuan(kho);
   if (!p.tieu_de || p.tieu_de.length > 70) lo('tieu_de phải có, không quá 70 ký tự'); if (!p.loi_dang || p.loi_dang.length < 200 || p.loi_dang.length > 1100) lo('loi_dang dài 200 đến 1100 ký tự'); if (c.length < 7 || c.length > 9) lo('cần 7 đến 9 cảnh');
@@ -44,17 +44,19 @@ const MAU = `Trả về đúng một JSON:
 - 7 đến 9 cảnh, tổng lời 210 đến 275 tiếng. kieu: mo (cảnh đầu, hang trống), bang (2 đến 3 hang), doi (so sánh, đúng 2 hang), ds (việc cần làm, 3 đến 4 hang, g được trống, đúng một cảnh, ngay trước cảnh cuối), cuoi (cảnh cuối, hang trống, lời có "AIAC" và "${DT}").
 - Chữ trên hình khớp với lời của cảnh đó, thứ tự hang theo thứ tự nói. Lời không đọc số văn bản; ngày đọc kiểu "ngày 1 tháng 1".`;
 async function main() {
-  const bai = await lay(); console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
+  const bai = await lay(), co = process.argv[2] && doc(process.argv[2]); // có tệp soạn sẵn thì chỉ soát rồi dựng thử console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
   const kho = bai.map((b, i) => `[Bài ${i + 1}, đăng ${vn(b.ngay)}] ${b.t}\n${b.nd}`).join('\n\n'), truoc = doc('bantin/so.json').tin.slice(-3).map(x => `${x.ngay}: ${x.tieu_de}`).join('\n');
-  const de = `HÔM NAY LÀ ${vn(den)}, video đăng trong khoảng một tuần tới. Mốc nào đã qua thì nói là đã qua.\n\nCÁC BÀI AIAC ĐÃ ĐĂNG 15 NGÀY QUA:\n${kho}\n\nCÁC BẢN TIN TRƯỚC (đừng lặp):\n${truoc || 'chưa có'}\n\n${MAU}`; let p = await hoi(LUAT, de, .9), loi = [];
+  const de = `HÔM NAY LÀ ${vn(den)}, video đăng trong khoảng một tuần tới. Mốc nào đã qua thì nói là đã qua.\n\nCÁC BÀI AIAC ĐÃ ĐĂNG 15 NGÀY QUA:\n${kho}\n\nCÁC BẢN TIN TRƯỚC (đừng lặp):\n${truoc || 'chưa có'}\n\n${MAU}\n\nVÍ DỤ một số đạt yêu cầu. Học cách nói, độ dài và mẫu JSON; KHÔNG chép số liệu, ý của ví dụ nếu CÁC BÀI không nói:\n${fs.readFileSync('bantin/mau.json', 'utf8')}`; let p = co || await hoi(LUAT, de, .9), loi = [];
+  if (co) { loi = soat(p, kho); if (loi.length) throw Error(loi.join('\n')); } else {
   const ch = await hoi('Bạn là chủ một cửa hàng nhỏ, đang lướt Facebook, khó tính, không rành thuế.', `Đọc kịch bản bản tin này. Chỉ ra 3 đến 5 chỗ yếu nhất: chỗ nào khó hiểu, chỗ nào chỉ kể tin mà không nói ảnh hưởng gì tới tiền hoặc việc của bạn, câu nào nghe như văn bản. Trả về {"yeu":["..."]}\n\n${JSON.stringify(p)}`, .4); console.log('Bị chê:', ch.yeu);
   p = await hoi(LUAT, `${de}\n\nBẢN NHÁP:\n${JSON.stringify(p)}\n\nNGƯỜI XEM CHÊ:\n- ${(ch.yeu || []).join('\n- ')}\n\nViết lại cho hay hơn, vẫn đúng luật và đúng mẫu.`, .7);
-  for (let v = 0; v < 6; v++) {
+  for (let v = 0; v < 8; v++) {
     loi = soat(p, kho); if (!loi.length) { const k = await hoi('Bạn là người soát luật khắt khe. Chỉ dựa vào CÁC BÀI, không dùng kiến thức riêng.', `HÔM NAY LÀ ${vn(den)}.\n\nCÁC BÀI:\n${kho}\n\nBẢN TIN:\n${JSON.stringify({ tieu_de: p.tieu_de, canh: p.canh, loi_dang: p.loi_dang })}\n\nTìm mọi ý về thuế, luật, con số, thời hạn, đối tượng mà các bài KHÔNG nói, nói quá, bỏ mất điều kiện quan trọng, mốc đã qua nói như chưa tới, hoặc khiến người xem hiểu sai. Lời khuyên chung như soát lại giấy tờ thì không tính. Trả về {"sai":[{"cau":"...","vi_sao":"...","sua":"..."}]}, không có thì {"sai":[]}`, .1); loi = Array.isArray(k.sai) ? k.sai.map(x => `soát luật: "${x.cau}" ${x.vi_sao} Gợi ý: ${x.sua}`) : ['soát luật chưa trả lời rõ']; if (!loi.length) break; }
-    console.log(`Vòng ${v + 1}, còn ${loi.length} lỗi:\n- ` + loi.join('\n- ')); if (v < 5) p = await hoi(LUAT, `${de}\n\nBẢN ĐANG CÓ:\n${JSON.stringify(p)}\n\nSỬA ĐỦ các lỗi sau, chỗ khác giữ nguyên, trả về cả JSON:\n- ${loi.join('\n- ')}`, .4);
+    console.log(`Vòng ${v + 1}, còn ${loi.length} lỗi:\n- ` + loi.join('\n- ')); if (v < 7) p = await hoi(LUAT, `${de}\n\nBẢN ĐANG CÓ:\n${JSON.stringify(p)}\n\nSỬA ĐỦ các lỗi sau, chỗ khác giữ nguyên, trả về cả JSON:\n- ${loi.join('\n- ')}`, .4);
   }
-  if (loi.length) throw Error('Bản tin chưa đạt sau 6 vòng, dừng lại. Sáng mai làm lại.');
-  p.canh[0].nhan = '15 NGÀY'; const t = `Bản tin AIAC ${vn(den)}: ${p.tieu_de}`.slice(0, 120), chu = `${p.loi_dang.trim()}\n\nTổng hợp tin từ ${vn(tu)} đến ${vn(den)}. Đọc đầy đủ: ${WEB}/bai-viet/\nCần hỏi thêm, gọi hoặc nhắn AIAC ${DT}.`;
+  }
+  if (loi.length) throw Error('Bản tin chưa đạt sau 8 vòng, dừng lại. Sáng mai làm lại.');
+  p.canh[0].nhan = '15 NGÀY'; p.canh[0].phu = `Bản tin AIAC ${vn(tu)} đến ${vn(den)}`; const t = `Bản tin AIAC ${vn(den)}: ${p.tieu_de}`.slice(0, 120), chu = `${p.loi_dang.trim()}\n\nTổng hợp tin từ ${vn(tu)} đến ${vn(den)}. Đọc đầy đủ: ${WEB}/bai-viet/\nCần hỏi thêm, gọi hoặc nhắn AIAC ${DT}.`;
   fs.writeFileSync('viec.json', JSON.stringify({ loai: 'tin', ma: 'TIN-' + den, t, chu, cu: '', canh: p.canh, tieu_de: p.tieu_de, can_cu: p.can_cu, bai: bai.map(b => b.u) }, null, 1)); console.log('\n' + t + '\n'); p.canh.forEach((c, i) => console.log(`${i + 1}. ${c.kieu} | ${c.dau} | ${c.so || ''} | ${c.phu || ''} | ${(c.hang || []).map(h => h.t + ': ' + (h.g || '')).join('; ')}\n   ${c.loi}`)); console.log('\n' + chu);
 }
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('bantin/viet.mjs')) main().catch(e => { console.error(e.message); process.exit(1); });
