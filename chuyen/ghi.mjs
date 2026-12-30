@@ -1,0 +1,2 @@
+// Nộp xong mới ghi sổ: tập nào, tình huống nào đã dùng, câu nào còn bỏ lửng. Tập sau đọc sổ này để không lặp.
+import fs from 'node:fs';const p=JSON.parse(fs.readFileSync('phim.json')),s=JSON.parse(fs.readFileSync('so.json'));s.tap.push({so:p.so,ten:p.ten,tinh_huong:p.tinh_huong,ngay:new Date().toISOString().slice(0,10),bo_lung:p.tap_sau,tom_tat:p.canh.flatMap(c=>c.loi.map(l=>l.noi)).join(' ').slice(0,420)});fs.writeFileSync('so.json',JSON.stringify(s,null,1)+'\n');fs.mkdirSync('kich-ban',{recursive:true});fs.copyFileSync('phim.json','kich-ban/tap-'+p.so+'.json');

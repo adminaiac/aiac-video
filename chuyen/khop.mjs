@@ -1,0 +1,4 @@
+// node khop.mjs : đọc cau_*.wav và cau_moc.json, tạo tieng.js gồm độ dài, mốc từng chữ, độ to theo khung hình để nhép miệng
+import fs from'fs';import{execFileSync as x}from'child_process';const d=JSON.parse(fs.readFileSync('cau_moc.json','utf8'));
+d.forEach((c,i)=>{const b=x('ffmpeg',['-v','error','-i',`cau_${String(i).padStart(2,'0')}_${c.ai}.wav`,'-ar','24000','-ac','1','-f','s16le','-'],{maxBuffer:1e8}),s=new Int16Array(b.buffer,b.byteOffset,b.length>>1),r=[];for(let k=0;k<s.length;k+=800){let e=0;const n=Math.min(800,s.length-k);for(let j=0;j<n;j++)e+=s[k+j]**2;r.push(Math.sqrt(e/n))}const m=[...r].sort((a,b)=>a-b)[Math.floor(r.length*.92)];c.to=r.map(v=>+Math.min(1,v/m).toFixed(2))});
+fs.writeFileSync('tieng.js','const TIENG='+JSON.stringify(d)+';\n');console.log(d.map((c,i)=>i+' '+c.ai+' '+c.dai).join('\n'));
