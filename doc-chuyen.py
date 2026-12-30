@@ -1,5 +1,5 @@
 # Đọc lời "Chuyện nhà chị Tư" bằng Google Gemini TTS bậc miễn phí. Mỗi nhân vật một giọng, mỗi giọng chỉ gọi một lần rồi cắt ra từng câu.
-import base64, difflib, json, os, re, subprocess, time, unicodedata, urllib.error, urllib.request
+import base64, difflib, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.request
 import numpy as np, soundfile as sf
 SR = 48000
 def tron(x): return re.sub(r'[^\w ]', '', unicodedata.normalize('NFC', x.lower())).split()
@@ -30,7 +30,7 @@ def khop(dung, nghe):
         r[i] = (a + (b - a) * k / n, a + (b - a) * (k + 1) / n)
     return r, len(co) / len(dung)
 def main():
-    d = json.load(open('loi-tap-1.json', encoding='utf-8')); ra = {}
+    d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'loi-tap-1.json', encoding='utf-8')); ra = {}
     for i, x in enumerate(d['loi']): x['i'] = i
     for ai, giong in d['giong'].items():  # lấy đủ giọng trước
         ds = [x for x in d['loi'] if x['ai'] == ai]; goc = f'goc_{ai}.wav'

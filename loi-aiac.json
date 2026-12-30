@@ -1,0 +1,25 @@
+{
+ "giong": {
+  "an": [
+   "Sulafat",
+   "Southern Vietnamese (Saigon) accent, calm warm confident advisor woman, speaks simply and clearly, slight smile"
+  ]
+ },
+ "loi": [
+  {
+   "ai": "an",
+   "loi": "Nhà mình còn chuyến hàng tháng mười hai nào chưa có hóa đơn không? Nhắn A-I-A-C soát giúp.",
+   "cx": "friendly, speaking to the viewer, spells the company name letter by letter, slowly and clearly"
+  },
+  {
+   "ai": "an",
+   "loi": "Nhà mình còn chuyến hàng tháng mười hai nào chưa có hóa đơn không? Nhắn A, I, A, C soát giúp nha.",
+   "cx": "friendly, speaking to the viewer, spells the company name letter by letter, slowly and clearly"
+  },
+  {
+   "ai": "an",
+   "loi": "Nhà mình còn chuyến hàng tháng mười hai nào chưa có hóa đơn không? Nhắn a i a xê soát giúp.",
+   "cx": "friendly, speaking to the viewer, spells the company name letter by letter, slowly and clearly"
+  }
+ ]
+}
