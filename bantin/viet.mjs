@@ -1,6 +1,6 @@
 // node bantin/viet.mjs : đọc các bài AIAC đã đăng công khai trong 15 ngày -> viec.json (kịch bản Bản tin AIAC) cho google_doc.py và dung.mjs.
 // Chỉ dùng bài chị đã duyệt đăng. Mỗi con số phải có trong bài. Không đạt thì dừng, sáng mai chạy lại.
-import fs from 'node:fs';
+import fs from 'node:fs'; import { hoi } from '../may-viet.mjs';
 const WEB = 'https://aiac-moi.pages.dev', DT = '0914 881 612', NGAY = 15, doc = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const nay = new Date(Date.now() + 7 * 36e5), iso = d => d.toISOString().slice(0, 10), vn = s => s.split('-').reverse().map(Number).join('/'), den = iso(nay), tu = iso(new Date(nay - (NGAY - 1) * 864e5));
 const chuan = s => String(s).normalize('NFC').toLowerCase().replace(/[“”"'‘’.,;:!?…()\-–|]/g, ' ').replace(/\s+/g, ' ').trim(), tieng = s => chuan(s).split(' ').filter(Boolean).length;
@@ -43,15 +43,6 @@ const MAU = `Trả về đúng một JSON:
 {"tieu_de":"tối đa 70 ký tự, nói điều đáng xem nhất","canh":[{"kieu":"mo","so":"chữ to, tối đa 14 ký tự","dau":"tối đa 38 ký tự","phu":"tối đa 44 ký tự","hang":[{"t":"nhãn, tối đa 32 ký tự","g":"giá trị, tối đa 18 ký tự"}],"loi":"lời đọc, 12 đến 48 tiếng"}],"loi_dang":"lời đăng Facebook 200 đến 1100 ký tự: câu mở kéo người đọc, tóm các ý, kết bằng một câu hỏi. Không biểu tượng, không đường dẫn","can_cu":[{"y":"ý nói trong bản tin","nguon":"trích NGUYÊN VĂN một đoạn liền trong CÁC BÀI"}]}
 - 7 đến 9 cảnh, tổng lời 210 đến 275 tiếng. kieu: mo (cảnh đầu, hang trống), bang (2 đến 3 hang), doi (so sánh, đúng 2 hang), ds (việc cần làm, 3 đến 4 hang, g được trống, đúng một cảnh, ngay trước cảnh cuối), cuoi (cảnh cuối, hang trống, lời có "AIAC" và "${DT}").
 - Chữ trên hình khớp với lời của cảnh đó, thứ tự hang theo thứ tự nói. Lời không đọc số văn bản; ngày đọc kiểu "ngày 1 tháng 1".`;
-const G = 'https://generativelanguage.googleapis.com/v1beta/', H = { 'x-goog-api-key': (process.env.GEMINI_API_KEY || '').trim(), 'Content-Type': 'application/json' }, nghi = ms => new Promise(r => setTimeout(r, ms)); let MAY = [];
-async function hoi(he, noi, nong) {
-  if (!MAY.length) { const r = await fetch(G + 'models?pageSize=1000', { headers: H }); if (!r.ok) throw Error('Google báo lỗi ' + r.status); MAY = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(m => /^gemini-[\d.]+-flash$/.test(m)).sort((a, b) => parseFloat(b.slice(7)) - parseFloat(a.slice(7))); console.log('Máy viết:', MAY.join(', ')); }
-  let loi = Error('Không có máy viết nào.'); for (const m of MAY.slice(0, 3)) for (let i = 0; i < 3; i++) try {
-    const r = await fetch(`${G}models/${m}:generateContent`, { method: 'POST', headers: H, signal: AbortSignal.timeout(240000), body: JSON.stringify({ systemInstruction: { parts: [{ text: he }] }, contents: [{ role: 'user', parts: [{ text: noi }] }], generationConfig: { temperature: nong, responseMimeType: 'application/json' } }) });
-    if (!r.ok) { loi = Error(`${m} báo lỗi ${r.status}: ` + (await r.text()).slice(0, 200)); console.log(loi.message); if (r.status === 404 || r.status === 400) break; await nghi(r.status === 429 ? 60000 : 20000); continue; }
-    return JSON.parse(((await r.json()).candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('').replace(/^```(json)?|```$/g, ''));
-  } catch (e) { loi = e; console.log(m, e.message); await nghi(8000); } throw loi;
-}
 async function main() {
   const bai = await lay(); console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
   const kho = bai.map((b, i) => `[Bài ${i + 1}, đăng ${vn(b.ngay)}] ${b.t}\n${b.nd}`).join('\n\n'), truoc = doc('bantin/so.json').tin.slice(-3).map(x => `${x.ngay}: ${x.tieu_de}`).join('\n');
