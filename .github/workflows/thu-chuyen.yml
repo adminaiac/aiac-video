@@ -1,0 +1,26 @@
+name: Dựng thử Chuyện nhà chị Tư
+on:
+  workflow_dispatch:
+    inputs:
+      tep: { description: 'Tệp dữ kiện trong thư mục chuyen', default: 'viec-tap-2.json' }
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults: { run: { working-directory: chuyen } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', TEP: '${{ inputs.tep }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q faster-whisper soundfile numpy
+          cp "$TEP" viec.json; bash lam.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phim-thu, path: "chuyen/phim.json\nchuyen/bia.jpg\nchuyen/video.mp4\nchuyen/cau_moc.json", retention-days: 5 }
