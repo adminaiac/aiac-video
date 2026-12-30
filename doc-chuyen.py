@@ -30,14 +30,18 @@ def khop(dung, nghe):
         r[i] = (a + (b - a) * k / n, a + (b - a) * (k + 1) / n)
     return r, len(co) / len(dung)
 def main():
-    from faster_whisper import WhisperModel
-    d = json.load(open('loi-tap-1.json', encoding='utf-8')); may = WhisperModel('small', compute_type='int8'); ra = {}
+    d = json.load(open('loi-tap-1.json', encoding='utf-8')); ra = {}
     for i, x in enumerate(d['loi']): x['i'] = i
-    for ai, giong in d['giong'].items():
+    for ai, giong in d['giong'].items():  # lấy đủ giọng trước
         ds = [x for x in d['loi'] if x['ai'] == ai]; goc = f'goc_{ai}.wav'
         if not os.path.exists(goc):
             open('tam.bin', 'wb').write(goi(giong, ds)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tam.bin', '-ar', str(SR), '-ac', '1', goc], check=True)
-        a = sf.read(goc)[0]; sg, _ = may.transcribe(goc, language='vi', word_timestamps=True, beam_size=5)
+    from faster_whisper import WhisperModel
+    may = WhisperModel('small', device='cpu', compute_type='int8')
+    for ai, giong in d['giong'].items():
+        ds = [x for x in d['loi'] if x['ai'] == ai]; goc = f'goc_{ai}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', goc, '-ar', '16000', 'nghe.wav'], check=True)
+        a = sf.read(goc)[0]; sg, _ = may.transcribe(sf.read('nghe.wav', dtype='float32')[0], language='vi', word_timestamps=True, beam_size=5)
         nghe = [(c, w.start, w.end) for s in sg for w in s.words for c in tron(w.word)]; dung = [c for x in ds for c in tron(x['loi'])]
         moc, ti = khop(dung, nghe); print(ai, giong[0], f'{len(a)/SR:.1f} giây, khớp {ti:.0%}:', ' '.join(w[0] for w in nghe), flush=True)
         w = SR // 100; e = np.sqrt(np.mean(a[:len(a) // w * w].reshape(-1, w) ** 2, 1)); im = e < .04 * np.percentile(e, 95)
