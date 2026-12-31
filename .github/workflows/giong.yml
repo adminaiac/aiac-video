@@ -1,0 +1,24 @@
+name: Đọc giọng theo lời soạn sẵn
+on:
+  workflow_dispatch:
+    inputs:
+      tep: { description: 'Tệp lời trong thư mục bantin', default: 'loi-1.json' }
+permissions:
+  contents: read
+jobs:
+  doc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults: { run: { working-directory: chuyen } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', TEP: '${{ inputs.tep }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q faster-whisper soundfile numpy
+          python doc-chuyen.py "../bantin/$TEP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: giong, path: "chuyen/cau_*.wav\nchuyen/cau_moc.json", retention-days: 5 }
