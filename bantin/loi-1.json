@@ -1,0 +1,79 @@
+{
+ "giong": {
+  "nu": [
+   "Erinome",
+   "Southern Vietnamese (Saigon) accent, young professional woman presenter, bright, warm, lively, natural pace"
+  ],
+  "nam": [
+   "Charon",
+   "Southern Vietnamese (Saigon) accent, professional man, tax advisor, confident, friendly, natural pace"
+  ]
+ },
+ "loi": [
+  {
+   "ai": "nu",
+   "loi": "Cùng một công ty, người tính ra bốn mươi hai triệu tiền thuế, người tính ra tám mươi triệu. Sai ở đâu?",
+   "cx": "curious, a little dramatic"
+  },
+  {
+   "ai": "nam",
+   "loi": "Sai vì lấy thẳng hai mươi phần trăm, theo thói quen cũ!",
+   "cx": "knowing, light smile"
+  },
+  {
+   "ai": "nu",
+   "loi": "Quyết toán năm hai nghìn không trăm hai mươi sáu đổi rồi. A, I, A, C gom lại sáu điểm phải nhớ.",
+   "cx": "bright, inviting"
+  },
+  {
+   "ai": "nam",
+   "loi": "Một, thuế suất. Nhìn doanh thu năm trước. Không quá ba tỷ, mười lăm phần trăm. Trên ba đến năm mươi tỷ, mười bảy phần trăm. Trên năm mươi tỷ, hai mươi phần trăm.",
+   "cx": "clear, confident"
+  },
+  {
+   "ai": "nu",
+   "loi": "Hai, giảm thêm ba mươi phần trăm. Khoản này lại nhìn doanh thu năm nay, không quá mười tỷ và đủ điều kiện.",
+   "cx": "happy, good news"
+  },
+  {
+   "ai": "nam",
+   "loi": "Quay lại công ty lúc đầu. Thu nhập tính thuế bốn trăm triệu, nhân mười lăm phần trăm là sáu mươi triệu. Giảm ba mươi phần trăm, còn bốn mươi hai triệu.",
+   "cx": "explaining step by step"
+  },
+  {
+   "ai": "nu",
+   "loi": "Ba, quên mốc hai mươi triệu đi! Giờ mỗi lần chi từ năm triệu đồng, phải có chứng từ không dùng tiền mặt, trừ vài ngoại lệ.",
+   "cx": "firm warning"
+  },
+  {
+   "ai": "nam",
+   "loi": "Bốn, thuế thu nhập cá nhân. Giảm trừ bản thân mười lăm triệu rưỡi mỗi tháng, mỗi người phụ thuộc sáu triệu hai. Biểu thuế còn năm bậc.",
+   "cx": "warm, friendly"
+  },
+  {
+   "ai": "nu",
+   "loi": "Năm, sổ lệch thì ghi rõ lý do. Quỹ tiền mặt bị âm, đừng tự viết hợp đồng vay giám đốc cho đẹp sổ!",
+   "cx": "teasing then serious"
+  },
+  {
+   "ai": "nam",
+   "loi": "Sáu, lịch nộp. Tạm nộp quý bốn, chậm nhất thứ Hai, mùng một tháng hai. Cộng cả bốn quý phải đạt ít nhất tám mươi phần trăm số thuế quyết toán.",
+   "cx": "serious, clear"
+  },
+  {
+   "ai": "nu",
+   "loi": "Còn hồ sơ quyết toán của công ty, hạn là ba mươi mốt tháng ba.",
+   "cx": "clear reminder"
+  },
+  {
+   "ai": "nam",
+   "loi": "Công ty bạn khóa sổ tới đâu rồi?",
+   "cx": "warm, caring question"
+  },
+  {
+   "ai": "nu",
+   "loi": "Nhắn A, I, A, C soát giúp, không chín một bốn, tám tám một, sáu một hai.",
+   "cx": "warm, inviting"
+  }
+ ]
+}
