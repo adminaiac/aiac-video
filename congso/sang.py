@@ -3,7 +3,7 @@ import json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from chu import loi
 tron = lambda x: re.sub(r'[^\w ]', '', unicodedata.normalize('NFC', x.lower())).split()
-V = json.load(open('../viec.json', encoding='utf-8')); so = len(json.load(open('../bantin/so.json', encoding='utf-8'))['tin']) + 2
+V = json.load(open('../viec.json', encoding='utf-8')); so = len(json.load(open('../bantin/so.json', encoding='utf-8'))['tin']) + 1
 S = 'Southern Vietnamese (Saigon) accent, '
 G = {'nu': ['Erinome', S + 'young professional woman presenter, bright, warm, lively, natural pace'], 'nam': ['Charon', S + 'professional man, tax advisor, confident, friendly, natural pace']}
 CX = {'mo': 'curious, inviting', 'bang': 'clear, confident', 'doi': 'explaining, a little surprised', 'ds': 'firm, helpful', 'cuoi': 'warm, friendly'}
