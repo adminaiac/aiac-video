@@ -44,7 +44,7 @@ const MAU = `Trả về đúng một JSON:
 - 7 đến 9 cảnh, tổng lời 210 đến 275 tiếng. kieu: mo (cảnh đầu, hang trống), bang (2 đến 3 hang), doi (so sánh, đúng 2 hang), ds (việc cần làm, 3 đến 4 hang, g được trống, đúng một cảnh, ngay trước cảnh cuối), cuoi (cảnh cuối, hang trống, lời có "AIAC" và "${DT}").
 - Chữ trên hình khớp với lời của cảnh đó, thứ tự hang theo thứ tự nói. Lời không đọc số văn bản; ngày đọc kiểu "ngày 1 tháng 1".`;
 async function main() {
-  const bai = await lay(), co = process.argv[2] && doc(process.argv[2]); // có tệp soạn sẵn thì chỉ soát rồi dựng thử console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
+  const bai = await lay(), co = process.argv[2] && doc(process.argv[2]); /* có tệp soạn sẵn thì chỉ soát rồi dựng thử */ console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
   const kho = bai.map((b, i) => `[Bài ${i + 1}, đăng ${vn(b.ngay)}] ${b.t}\n${b.nd}`).join('\n\n'), truoc = doc('bantin/so.json').tin.slice(-3).map(x => `${x.ngay}: ${x.tieu_de}`).join('\n');
   const de = `HÔM NAY LÀ ${vn(den)}, video đăng trong khoảng một tuần tới. Mốc nào đã qua thì nói là đã qua.\n\nCÁC BÀI AIAC ĐÃ ĐĂNG 15 NGÀY QUA:\n${kho}\n\nCÁC BẢN TIN TRƯỚC (đừng lặp):\n${truoc || 'chưa có'}\n\n${MAU}\n\nVÍ DỤ một số đạt yêu cầu. Học cách nói, độ dài và mẫu JSON; KHÔNG chép số liệu, ý của ví dụ nếu CÁC BÀI không nói:\n${fs.readFileSync('bantin/mau.json', 'utf8')}`; let p = co || await hoi(LUAT, de, .9), loi = [];
   if (co) { loi = soat(p, kho); if (loi.length) throw Error(loi.join('\n')); } else {
