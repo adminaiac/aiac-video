@@ -2,6 +2,8 @@
 import base64, difflib, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.request
 import numpy as np, soundfile as sf
 SR = 48000
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from chu import loi as ra_chu
 def tron(x): return re.sub(r'[^\w ]', '', unicodedata.normalize('NFC', x.lower())).split()
 def goi(giong, ds):
     than = {'model': 'gemini-3.8-flash-tts', 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': d['loi'] + (' <long pause> ' if i < len(ds) - 1 else ''), 'annotations': [{'type': 'speech_metadata', 'style': giong[1] + ', ' + d['cx']}]} for i, d in enumerate(ds)]}], 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': giong[0]}]}}
@@ -15,10 +17,27 @@ def goi(giong, ds):
     am = [x for s in k.get('steps', []) if s.get('type') == 'model_output' for x in s.get('content', []) if x.get('type') == 'audio']
     if not am: raise SystemExit('Google không trả về tiếng.')
     return base64.b64decode(am[-1]['data'])
+def bo_dau(c): return ''.join(x for x in unicodedata.normalize('NFD', c.replace('đ', 'd')) if not unicodedata.combining(x))
+def gon_nghe(tu):
+    """máy nghe ghi 100, 5 700 000, 8%, 0914881612, aiac; lời soạn ghi bằng chữ. Đổi về chữ, chia đều giờ cho từng tiếng"""
+    ds = []
+    for c, a, b in tu:
+        c = c.strip().lower().strip('.,:;!?"')
+        if ds and re.fullmatch(r'\d{3}', c) and re.fullmatch(r'\d{1,3}(\.\d{3})*|0\d{3,8}', ds[-1][0]) and a - ds[-1][2] < .4: ds[-1] = [ds[-1][0] + ('' if ds[-1][0][0] == '0' else '.') + c, ds[-1][1], b]
+        elif c == '%' and ds: ds[-1] = [ds[-1][0] + '%', ds[-1][1], b]
+        elif c: ds.append([c, a, b])
+    ra = []
+    for c, a, b in ds:
+        if c in ('aiac', 'aic'): t = list(c)
+        elif re.fullmatch(r'0\d{3,}', c): t = tron(' '.join(ra_chu(x) for x in c))
+        elif re.search(r'\d', c): t = tron(ra_chu(c))
+        else: t = tron(c)
+        ra += [(x, a + (b - a) * i / len(t), a + (b - a) * (i + 1) / len(t)) for i, x in enumerate(t)]
+    return ra
 def khop(dung, nghe):
     """giờ bắt đầu, kết thúc cho từng chữ đúng, suy từ các chữ máy nghe được"""
     r = [None] * len(dung)
-    for m in difflib.SequenceMatcher(None, dung, [w[0] for w in nghe], False).get_matching_blocks():
+    for m in difflib.SequenceMatcher(None, [bo_dau(c) for c in dung], [bo_dau(w[0]) for w in nghe], False).get_matching_blocks():
         for j in range(m.size): r[m.a + j] = nghe[m.b + j][1:]
     co = [i for i, x in enumerate(r) if x]
     if not co: return [(0, 0)] * len(dung), 0
@@ -36,9 +55,9 @@ def mot_giong(may, ai, giong, ds):
         open('tam.bin', 'wb').write(goi(giong, ds)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tam.bin', '-ar', str(SR), '-ac', '1', goc], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', goc, '-ar', '16000', 'nghe.wav'], check=True)
     a = sf.read(goc)[0]; sg, _ = may.transcribe(sf.read('nghe.wav', dtype='float32')[0], language='vi', word_timestamps=True, beam_size=5)
-    nghe = [(c, w.start, w.end) for s in sg for w in s.words for c in tron(w.word)]; dung = [c for x in ds for c in tron(x['loi'])]
+    nghe = gon_nghe([(w.word, w.start, w.end) for s in sg for w in s.words]); dung = [c for x in ds for c in tron(x['loi'])]
     moc, ti = khop(dung, nghe); print(ai, giong[0], f'{len(a)/SR:.1f} giây, khớp {ti:.0%}:', ' '.join(w[0] for w in nghe), flush=True)
-    if ti < .6: return f'chỉ khớp {ti:.0%}', ra
+    if ti < .75: return f'chỉ khớp {ti:.0%}', ra
     w = SR // 100; e = np.sqrt(np.mean(a[:len(a) // w * w].reshape(-1, w) ** 2, 1)); im = e < .04 * np.percentile(e, 95)
     nghi = []; j = 0
     while j < len(im):
