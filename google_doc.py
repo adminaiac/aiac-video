@@ -21,7 +21,7 @@ def nhip(a, n):  # rút khoảng nghỉ dài rồi tăng tốc cho đủ nhịp,
 def doc_chu(x): return re.sub(r'\bAIAC\b', 'A-I-A-C', loi(x))  # đọc rõ từng chữ cái
 def cau(c):
     r = []
-    for x in re.findall(r'[^.!?…]+(?:[.!?…]+(?=\s|$)|[.](?=\S)|$)+', c['loi']):
+    for x in re.split(r'(?<=[.!?…])\s+', c['loi']):
         x = x.strip()
         if not x: continue
         k = c['kieu'] if c.get('kieu') in ('mo', 'cuoi') else 'hoi' if x.endswith('?') else 'ke' if not x.endswith('!') else 'an' if len(x.split()) < 5 else 'vui' if x.endswith('thôi!') else 'nhan'
