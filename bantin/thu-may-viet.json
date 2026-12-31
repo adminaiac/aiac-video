@@ -1,0 +1,183 @@
+{
+ "tieu_de": "Sang năm 2027: Hết thuế 8%, tăng lương và giảm thuế thu nhập",
+ "canh": [
+  {
+   "kieu": "mo",
+   "so": "1/1/2027",
+   "dau": "Thuế và tiền lương đổi cùng lúc",
+   "phu": "Bản tin AIAC 17/12/2026 đến 31/12/2026",
+   "hang": [],
+   "loi": "Hết hôm nay, nhiều quy định thuế và lương đổi cùng lúc. Bản tin AIAC gom lại những điểm đáng để ý nhất cho bạn.",
+   "nhan": "15 NGÀY"
+  },
+  {
+   "kieu": "bang",
+   "so": "8% về 10%",
+   "dau": "Hết giảm thuế GTGT",
+   "phu": "Từ ngày 1/1/2027",
+   "hang": [
+    {
+     "t": "Hàng đang giảm 8%",
+     "g": "Về lại 10%"
+    },
+    {
+     "t": "Hộ tạp hóa bán 100 triệu",
+     "g": "Thuế lên 1 triệu"
+    },
+    {
+     "t": "Thời điểm hóa đơn",
+     "g": "Theo quy định"
+    }
+   ],
+   "loi": "Đầu tiên, thuế 8% trở lại 10% từ ngày 1 tháng 1. Hộ tạp hóa bán 100 triệu, thuế tăng từ 800.000 đồng lên 1 triệu. Bán hàng hóa thì tính theo ngày giao, dịch vụ thu trước lập hóa đơn lúc nhận tiền."
+  },
+  {
+   "kieu": "doi",
+   "so": "100 triệu",
+   "dau": "Đơn hàng 100 triệu chưa thuế",
+   "phu": "Giao năm 2026 khác giao 2027",
+   "hang": [
+    {
+     "t": "Giao trong năm 2026",
+     "g": "Thuế 8 triệu"
+    },
+    {
+     "t": "Giao từ ngày 1/1/2027",
+     "g": "Thuế 10 triệu"
+    }
+   ],
+   "loi": "Ví dụ đơn hàng 100 triệu chưa thuế. Giao trong 2026, thuế 8 triệu, khách trả 108 triệu. Giao từ ngày 1 tháng 1 năm 2027, thuế 10 triệu, khách trả 110 triệu."
+  },
+  {
+   "kieu": "bang",
+   "so": "Giảm 30%",
+   "dau": "Giảm thuế thu nhập năm 2026-2027",
+   "phu": "Doanh thu năm tối đa 10 tỷ đồng",
+   "hang": [
+    {
+     "t": "Doanh thu năm",
+     "g": "Tối đa 10 tỷ"
+    },
+    {
+     "t": "Hộ có thuế 20 triệu",
+     "g": "Giảm còn 14 triệu"
+    },
+    {
+     "t": "Thuế GTGT",
+     "g": "Không giảm theo"
+    }
+   ],
+   "loi": "Bù lại, doanh thu đến 10 tỷ được giảm 30% thuế thu nhập kỳ 2026 và 2027. Hộ có thuế 20 triệu chỉ còn nộp 14 triệu. Đừng tự trừ vào thuế giá trị gia tăng."
+  },
+  {
+   "kieu": "bang",
+   "so": "Lương mới",
+   "dau": "Lương tối thiểu vùng từ 1/1/2027",
+   "phu": "Theo địa bàn thực tế hoạt động",
+   "hang": [
+    {
+     "t": "Vùng 1 theo tháng",
+     "g": "5.700.000 đồng"
+    },
+    {
+     "t": "Vùng 1 theo giờ",
+     "g": "27.400 đồng"
+    },
+    {
+     "t": "Lương dưới mức mới",
+     "g": "Ký phụ lục ngay"
+    }
+   ],
+   "loi": "Kế đến, lương tối thiểu vùng 1 lên 5.700.000 đồng một tháng từ ngày mai. Ai thuê người làm dưới mức mới thì phải bù và ký phụ lục hợp đồng."
+  },
+  {
+   "kieu": "bang",
+   "so": "Giảm phạt",
+   "dau": "Giảm phạt nộp bù hồ sơ thuế",
+   "phu": "Mã số thuế trạng thái 03 và 06",
+   "hang": [
+    {
+     "t": "Mốc chốt trạng thái",
+     "g": "Ngày 23/10/2026"
+    },
+    {
+     "t": "Hộ kê khai",
+     "g": "Nộp 15% phạt"
+    },
+    {
+     "t": "Mốc 30% của công ty",
+     "g": "Tính ngày vi phạm"
+    }
+   ],
+   "loi": "Từ ngày 25 tháng 12, mã 03 và 06 chốt ngày 23 tháng 10 được giảm phạt. Hộ kê khai nộp 15% mức phạt, hộ khoán được miễn. Mức 30% của công ty tính theo ngày vi phạm, nộp trước 30 tháng 6 chưa chắc được hưởng."
+  },
+  {
+   "kieu": "ds",
+   "so": "Làm ngay",
+   "dau": "Bốn việc cần làm ngay",
+   "phu": "Chốt sổ và chuẩn bị đầu năm",
+   "hang": [
+    {
+     "t": "Cài lại thuế suất phần mềm",
+     "g": ""
+    },
+    {
+     "t": "Cộng doanh thu năm 2026",
+     "g": ""
+    },
+    {
+     "t": "Rà bảng lương theo vùng mới",
+     "g": ""
+    },
+    {
+     "t": "Kiểm kê kho và đối chiếu nợ",
+     "g": ""
+    }
+   ],
+   "loi": "Bốn việc làm ngay: đổi thuế suất phần mềm, cộng doanh thu năm 2026, so lương người làm với mức mới, và kiểm kê kho chốt công nợ."
+  },
+  {
+   "kieu": "cuoi",
+   "so": "AIAC",
+   "dau": "Vướng chỗ nào, hỏi AIAC",
+   "phu": "Dịch vụ kế toán thuế tại TP.HCM",
+   "hang": [],
+   "loi": "Anh chị vướng chỗ nào, gọi ngay AIAC theo số 0914 881 612 để được hỗ trợ kiểm tra sổ sách."
+  }
+ ],
+ "loi_dang": "Bước sang năm 2027, hàng loạt quy định về thuế và lương bắt đầu thay đổi cùng lúc.\n\nTừ ngày 01/01/2027, thuế giá trị gia tăng hết hạn giảm, các mặt hàng 8% quay lại 10%. Với hộ kinh doanh nộp thuế theo tỷ lệ, mức thuế GTGT cho doanh thu 100 triệu của tiệm tạp hóa tăng từ 800.000 đồng lên 1.000.000 đồng. Với bán hàng hóa, hóa đơn tính theo ngày giao hàng, không tính ngày nhận tiền; riêng dịch vụ nếu thu tiền trước thì lập hóa đơn lúc thu tiền. Đồng thời, lương tối thiểu vùng mới bắt đầu áp dụng, vùng 1 lên 5.700.000 đồng một tháng hoặc 27.400 đồng một giờ, yêu cầu rà soát và ký phụ lục cho hợp đồng còn thiếu.\n\nỞ chiều ngược lại, công ty và hộ kinh doanh có doanh thu cả năm đến 10 tỷ đồng được giảm 30% thuế thu nhập kỳ 2026 và 2027. Ngoài ra, mã số thuế ở trạng thái ngừng hoạt động chưa đóng mã hoặc không hoạt động tại địa chỉ đăng ký chốt ngày 23/10/2026 được giảm tiền phạt khi nộp bù hồ sơ thiếu từ ngày 25/12/2026.\n\nAnh chị đã cập nhật lại phần mềm hóa đơn và tính doanh thu năm 2026 chưa?\n\nTổng hợp tin từ 17/12/2026 đến 31/12/2026. Đọc đầy đủ: https://aiac-moi.pages.dev/bai-viet/\nCần hỏi thêm, gọi hoặc nhắn AIAC 0914 881 612.",
+ "can_cu": [
+  {
+   "y": "hàng 8% về lại 10% từ 01/01/2027",
+   "nguon": "hàng hóa và dịch vụ đang được giảm thuế GTGT còn 8% sẽ về lại 10%"
+  },
+  {
+   "y": "hộ kinh doanh nộp theo tỷ lệ tăng thuế từ 800 ngàn lên 1 triệu",
+   "nguon": "Năm 2026, mức 0,8%: thuế GTGT là 800.000 đồng. Năm 2027, mức 1%: thuế GTGT là 1.000.000 đồng."
+  },
+  {
+   "y": "ví dụ đơn hàng 100 triệu giao năm 2026 khác năm 2027",
+   "nguon": "Giao trong 2026, thuế là 8 triệu, khách trả 108 triệu. Giao từ 01/01/2027, thuế là 10 triệu, khách trả 110 triệu."
+  },
+  {
+   "y": "giảm 30% thuế thu nhập cho doanh thu đến 10 tỷ",
+   "nguon": "Doanh thu năm 2026, 2027 đến 10 tỷ thì được bớt 30% thuế thu nhập. Mức này dành cho công ty và cá nhân, hộ kinh doanh"
+  },
+  {
+   "y": "lương tối thiểu vùng 1",
+   "nguon": "I | 5.700.000 | 27.400"
+  },
+  {
+   "y": "giảm phạt cho mã số thuế trạng thái 03 và 06 từ 25/12/2026",
+   "nguon": "Hộ kinh doanh, công ty có mã số thuế trạng thái 03 (ngừng hoạt động, chưa đóng mã) hoặc 06 (không hoạt động tại địa chỉ đã đăng ký), chốt ngày 23/10/2026."
+  },
+  {
+   "y": "mức giảm phạt của hộ kê khai và hộ khoán",
+   "nguon": "Hộ kê khai chỉ chịu 15% mức phạt. Hộ khoán thuộc diện trên được miễn phạt vi phạm thủ tục thuế."
+  },
+  {
+   "y": "mốc giảm phạt tính theo ngày vi phạm và chưa chắc chắn được 30%",
+   "nguon": "chưa nên coi việc nộp trước 30/6/2027 là chắc chắn được tỷ lệ 30%, vì các nguồn còn viết khác nhau về mốc tính là ngày vi phạm hay ngày hoàn thành hồ sơ."
+  }
+ ]
+}
