@@ -26,7 +26,7 @@ export function soat(p, kho) {
   });
   if (n < 200 || n > 285) lo(`tổng lời ${n} tiếng, phải 200 đến 285`); if (!/AIAC/.test(c.at(-1)?.loi || '') || !(c.at(-1)?.loi || '').includes(DT)) lo('lời cảnh cuoi phải có AIAC và số ' + DT);
   const het = [p.tieu_de, p.loi_dang, ...c.flatMap(x => [x.dau, x.so, x.phu, x.loi, ...(x.hang || []).flatMap(h => [h.t, h.g])])].filter(Boolean);
-  for (const s of het) { if (/đi tù|tù tội|phạt nặng|truy tố|trốn thuế|cán bộ thuế/i.test(s)) lo('lời không được dùng: ' + s); if (/\p{Extended_Pictographic}|https?:/u.test(s)) lo('không dùng biểu tượng, đường dẫn: ' + s.slice(0, 60)); if (/(một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm)\s+(phần trăm|triệu|tỷ)/i.test(s)) lo('số phải viết bằng chữ số: ' + s.slice(0, 80)); }
+  for (const s of het) { if (/hôm nay|hôm qua|ngày mai|ngày kia|tuần này|tuần sau|tuần tới/i.test(s)) lo('video đăng sau vài ngày, đừng nói hôm nay, ngày mai, tuần này; nói rõ ngày: ' + s.slice(0, 80)); if (/đi tù|tù tội|phạt nặng|truy tố|trốn thuế|cán bộ thuế/i.test(s)) lo('lời không được dùng: ' + s); if (/\p{Extended_Pictographic}|https?:/u.test(s)) lo('không dùng biểu tượng, đường dẫn: ' + s.slice(0, 60)); if (/(một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm)\s+(phần trăm|triệu|tỷ)/i.test(s)) lo('số phải viết bằng chữ số: ' + s.slice(0, 80)); }
   const k2 = kho.replace(/tỉ/g, 'tỷ') + `\n${vn(tu)} ${vn(den)} ${NGAY} ngày ${DT}`; for (const s of het) for (const k of soTrong(s.replaceAll(DT, ''))) if (!coSo(k, k2) && !(/^\d$/.test(k) && /(tin|việc|điểm|thay đổi|bước|chuyện)/i.test(s))) lo(`số ${k} trong "${s.slice(0, 90)}" không có trong bài`);
   if (!Array.isArray(p.can_cu) || p.can_cu.length < 3) lo('can_cu cần ít nhất 3 mục'); else p.can_cu.forEach(q => { if (tieng(q.nguon || '') < 4 || !K.includes(chuan(q.nguon))) lo('can_cu.nguon không phải trích nguyên văn: ' + q.nguon); }); return l;
 }
@@ -38,7 +38,7 @@ CÁCH LÀM:
 3. Có một cảnh so sánh hai bên (trước và sau, hoặc hai nhóm khác nhau).
 4. Có một cảnh việc cần làm ngay, rồi mời gọi AIAC.
 5. Tiếng Việt miền Nam tự nhiên, câu ngắn, mỗi câu một ý. Không dọa, không chê cơ quan nhà nước, không hứa giảm thuế.
-LUẬT PHẢI ĐÚNG: chỉ dùng điều có trong CÁC BÀI. Không thêm, không suy ra, không làm tròn. Giữ điều kiện đi kèm, ví dụ giảm thuế cho ai. Bài nói chưa rõ thì bản tin cũng nói chưa rõ hoặc bỏ. Số viết bằng chữ số.`;
+LUẬT PHẢI ĐÚNG: chỉ dùng điều có trong CÁC BÀI. Không thêm, không suy ra, không làm tròn. Giữ điều kiện đi kèm, ví dụ giảm thuế cho ai. Bài nói chưa rõ thì bản tin cũng nói chưa rõ hoặc bỏ. Số viết bằng chữ số. Không nói hôm nay, ngày mai, tuần này vì video đăng sau vài ngày; nói rõ ngày.`;
 const MAU = `Trả về đúng một JSON:
 {"tieu_de":"tối đa 70 ký tự, nói điều đáng xem nhất","canh":[{"kieu":"mo","so":"chữ to, tối đa 14 ký tự","dau":"tối đa 38 ký tự","phu":"tối đa 44 ký tự","hang":[{"t":"nhãn, tối đa 32 ký tự","g":"giá trị, tối đa 18 ký tự"}],"loi":"lời đọc, 12 đến 48 tiếng"}],"loi_dang":"lời đăng Facebook 200 đến 1100 ký tự: câu mở kéo người đọc, tóm các ý, kết bằng một câu hỏi. Không biểu tượng, không đường dẫn","can_cu":[{"y":"ý nói trong bản tin","nguon":"trích NGUYÊN VĂN một đoạn liền trong CÁC BÀI"}]}
 - 7 đến 9 cảnh, tổng lời 210 đến 275 tiếng. kieu: mo (cảnh đầu, hang trống), bang (2 đến 3 hang), doi (so sánh, đúng 2 hang), ds (việc cần làm, 3 đến 4 hang, g được trống, đúng một cảnh, ngay trước cảnh cuối), cuoi (cảnh cuối, hang trống, lời có "AIAC" và "${DT}").
