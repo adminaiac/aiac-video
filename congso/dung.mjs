@@ -1,0 +1,2 @@
+// node dung.mjs : ghép dữ liệu và giọng thành trang.html
+import fs from'node:fs';const d=f=>JSON.parse(fs.readFileSync(f,'utf8'));let h=fs.readFileSync('khung.html','utf8');fs.writeFileSync('du-lieu.js',`const TIENG=${JSON.stringify(d('cau_moc.json').map(({ai,dai,moc})=>({ai,dai,moc})))},CHU=${JSON.stringify(d('chu.json'))},BAN=${JSON.stringify(d('ban.json'))};`);fs.writeFileSync('trang.html',h);
