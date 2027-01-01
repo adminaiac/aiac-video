@@ -1,0 +1,173 @@
+{
+ "tieu_de": "Doanh thu 6 tỷ, bớt ngay 24 triệu tiền thuế thu nhập",
+ "loi_dang": "Doanh thu 6 tỷ, tiền thuế 80 triệu. Có cách nào bớt tiền thuế mà đúng luật không?\n\nCó. Trong hai năm 2026 và 2027, công ty và hộ kinh doanh có doanh thu cả năm đến 10 tỷ đồng được giảm 30% thuế thu nhập. Ví dụ như chị Hoa trong video, thuế 80 triệu thì bớt được 24 triệu, chỉ còn nộp 56 triệu.\n\nNhưng cần lưu ý: với công ty, mốc 10 tỷ không chỉ tính tiền bán hàng, dịch vụ mà còn phải cộng thêm doanh thu tài chính và thu nhập khác. Nếu các khoản này cộng lại vượt 10 tỷ thì sẽ không còn được hưởng giảm thuế.\n\nAIAC gợi ý bạn nên cộng dồn đầy đủ doanh thu năm 2026 trước ngày 15/01/2027. Nếu trong năm 2026 công ty đã tạm nộp thuế mà chưa trừ phần giảm, hãy hỏi ý kiến kế toán hoặc cơ quan thuế trước khi quyết toán.\n\nDoanh nghiệp của bạn đã cộng đủ các khoản để chốt mức giảm thuế 30% chưa?",
+ "vi_du": [
+  "6 tỷ",
+  "80 triệu",
+  "24 triệu",
+  "56 triệu",
+  "9,8 tỷ",
+  "0,3 tỷ",
+  "300 triệu",
+  "10,1 tỷ"
+ ],
+ "canh": [
+  {
+   "ai": "nu",
+   "kieu": "moc",
+   "noi": "câu hỏi khách hay hỏi về giảm thuế",
+   "hang": [
+    {
+     "t": "Doanh thu cả năm",
+     "g": "6 tỷ"
+    },
+    {
+     "t": "Tiền thuế",
+     "g": "80 triệu"
+    }
+   ],
+   "cau": "Có cách nào bớt thuế đúng luật?",
+   "loi": "Doanh thu 6 tỷ, tiền thuế 80 triệu. Khách hay hỏi có cách nào bớt thuế mà đúng luật không anh?"
+  },
+  {
+   "ai": "nam",
+   "kieu": "dap",
+   "noi": "trả lời ngay số tiền bớt được",
+   "hang": [
+    {
+     "t": "Bớt được",
+     "g": "24 triệu"
+    }
+   ],
+   "loi": "Có chứ! Bớt được tới 24 triệu luôn đó."
+  },
+  {
+   "ai": "nu",
+   "kieu": "chuyen",
+   "noi": "kể ngay chuyện chị Hoa đang gặp đúng trường hợp này",
+   "dau": "Chuyện của chị Hoa",
+   "hang": [
+    {
+     "t": "Bán cả năm 2026",
+     "g": "6 tỷ"
+    }
+   ],
+   "cau": "Chị Hoa được giảm không?",
+   "loi": "Như chị Hoa có công ty nhỏ, năm 2026 bán 6 tỷ. Chị ấy cũng được giảm hả anh?"
+  },
+  {
+   "ai": "nam",
+   "kieu": "the",
+   "noi": "nói rõ điều kiện được giảm 30%",
+   "dau": "Ai được giảm thuế?",
+   "mau": "xanh",
+   "hang": [
+    {
+     "t": "Kỳ tính thuế",
+     "g": "2026 và 2027"
+    },
+    {
+     "t": "Doanh thu cả năm",
+     "g": "đến 10 tỷ"
+    }
+   ],
+   "chot": {
+    "t": "Giảm thuế thu nhập",
+    "g": "30%"
+   },
+   "loi": "Được chứ! Năm 2026 và 2027, công ty hay hộ kinh doanh doanh thu đến 10 tỷ được giảm 30% thuế thu nhập."
+  },
+  {
+   "ai": "nu",
+   "kieu": "hoi",
+   "noi": "hỏi cách tính cụ thể",
+   "mat": "vui",
+   "cau": "Tính cụ thể ra sao?",
+   "loi": "Tính cụ thể ra sao anh?"
+  },
+  {
+   "ai": "nam",
+   "kieu": "tru",
+   "noi": "tính số tiền thuế cụ thể cho chị Hoa",
+   "dau": "Thuế của chị Hoa",
+   "mau": "do",
+   "goc": {
+    "t": "Thuế phải nộp",
+    "g": "80 triệu"
+   },
+   "bot": {
+    "t": "Bớt 30%",
+    "g": "24 triệu",
+    "nhan": "-30%"
+   },
+   "con": {
+    "t": "Chỉ còn nộp",
+    "g": "56 triệu"
+   },
+   "loi": "Thuế của chị Hoa là 80 triệu. Giảm 30% là bớt 24 triệu, chị chỉ còn nộp 56 triệu thôi."
+  },
+  {
+   "ai": "nu",
+   "kieu": "hoi",
+   "noi": "hỏi thêm về mốc 10 tỷ",
+   "mat": "vui",
+   "cau": "Dưới 10 tỷ là yên tâm?",
+   "loi": "Vậy cứ bán hàng dưới 10 tỷ là yên tâm hả anh?"
+  },
+  {
+   "ai": "nam",
+   "kieu": "cong",
+   "noi": "lưu ý các khoản cộng dồn làm vượt 10 tỷ",
+   "dau": "Vượt mốc lúc nào không hay",
+   "mau": "do",
+   "a": {
+    "t": "Bán hàng",
+    "g": "9,8 tỷ"
+   },
+   "b": {
+    "t": "Tài chính, khác",
+    "g": "0,3 tỷ"
+   },
+   "tong": {
+    "t": "Tổng doanh thu",
+    "g": "10,1 tỷ"
+   },
+   "moc": {
+    "t": "mốc 10 tỷ",
+    "g": "10 tỷ"
+   },
+   "cau": "Bị mất quyền giảm",
+   "loi": "Chưa đâu! Phải cộng cả doanh thu tài chính và thu nhập khác. Bán 9,8 tỷ, thêm 300 triệu là thành 10,1 tỷ, vượt mốc là mất quyền giảm ngay."
+  },
+  {
+   "ai": "nam",
+   "kieu": "viec",
+   "noi": "hướng dẫn hai việc cần làm ngay",
+   "dau": "Chị Hoa cần làm 2 việc",
+   "hang": [
+    {
+     "t": "Cộng doanh thu 2026",
+     "g": "trước 15/01/2027"
+    },
+    {
+     "t": "Đã tạm nộp chưa trừ",
+     "g": "hỏi trước quyết toán"
+    }
+   ],
+   "loi": "Chị Hoa làm hai việc: cộng doanh thu 2026 trước ngày 15 tháng 1 năm 2027; nếu đã tạm nộp chưa trừ thì hỏi trước khi quyết toán."
+  },
+  {
+   "ai": "nu",
+   "kieu": "cuoi",
+   "noi": "kêu gọi hành động và liên hệ AIAC",
+   "hang": [
+    {
+     "t": "Gửi video này cho",
+     "g": "kế toán của bạn"
+    }
+   ],
+   "cau": "Cần tính thử, nhắn AIAC",
+   "loi": "Gửi video này cho kế toán của bạn nghen. Cần tính thử số thuế, nhắn AIAC qua 0914 881 612."
+  }
+ ]
+}
