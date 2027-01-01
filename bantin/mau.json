@@ -1,11 +1,164 @@
-{"tieu_de":"Sang năm 2027, giá bán, lương và thuế thay đổi ra sao?","canh":[
-{"kieu":"mo","so":"1/1/2027","dau":"Tiền của bạn thay đổi ra sao?","phu":"Tóm tắt tin thuế 15 ngày qua","hang":[],"loi":"Bước sang năm 2027, giá bán, tiền lương và tiền thuế của bạn có thể thay đổi cùng lúc. Bản tin AIAC gom lại cho bạn nghe một lần."},
-{"kieu":"bang","so":"8% về 10%","dau":"Hết giảm thuế GTGT","phu":"Từ ngày 1/1/2027","hang":[{"t":"Hàng đang được giảm","g":"Về 10%"},{"t":"Hàng đang 5% hoặc 0%","g":"Không đổi"},{"t":"Tính theo","g":"Ngày giao hàng"}],"loi":"Đầu tiên là giá bán. Hàng đang được giảm còn 8% thì từ ngày 1 tháng 1 trở lại 10%. Hàng đang 5% hay 0% thì không đổi. Nhìn vào ngày giao hàng, không nhìn ngày thu tiền."},
-{"kieu":"doi","so":"","dau":"Giá chốt 108 triệu đã gồm thuế","phu":"","hang":[{"t":"Giao trong 2026","g":"100 triệu"},{"t":"Giao trong 2027","g":"98,18 triệu"}],"loi":"Nghĩa là sao? Ví dụ bạn chốt giá 108 triệu đã gồm thuế. Giao trong 2026, phần của bạn là 100 triệu. Giao trong 2027, chỉ còn khoảng 98,18 triệu."},
-{"kieu":"bang","so":"","dau":"Lương tối thiểu mới theo tháng","phu":"Từ ngày 1/1/2027","hang":[{"t":"Vùng 1","g":"5.700.000 đồng"},{"t":"Vùng 2","g":"5.080.000 đồng"},{"t":"Vùng 3","g":"4.450.000 đồng"}],"loi":"Kế đến là tiền lương. Lương tối thiểu vùng 1 lên 5.700.000 đồng một tháng. Ai làm đủ giờ mà lương còn thấp hơn mức mới của vùng, bạn ký phụ lục và sửa bảng lương tháng 1."},
-{"kieu":"doi","so":"","dau":"Hộ thu trên 1 đến 10 tỷ được chọn","phu":"","hang":[{"t":"Tính theo doanh thu","g":"Phần vượt 1 tỷ"},{"t":"Tính theo thu nhập","g":"Phần lãi"}],"loi":"Hộ kinh doanh thu trên 1 đến 10 tỷ, kỳ thuế 2027 được chọn: tính theo doanh thu hoặc theo phần lãi. Năm 2026 lỡ vượt 3 tỷ thì khoan chọn, chờ hướng dẫn."},
-{"kieu":"bang","so":"30%","dau":"Giảm thuế thu nhập","phu":"Doanh thu năm không quá 10 tỷ","hang":[{"t":"Áp dụng cho","g":"2026 và 2027"},{"t":"Thuế GTGT","g":"Không giảm theo"}],"loi":"Tin vui: công ty và hộ kinh doanh có doanh thu năm không quá 10 tỷ được giảm 30% thuế thu nhập, kèm vài điều kiện. Áp dụng cho 2026 và 2027. Đừng tự trừ vào thuế giá trị gia tăng."},
-{"kieu":"ds","so":"","dau":"Việc cần làm ngay","phu":"","hang":[{"t":"Rà hợp đồng và bảng giá","g":""},{"t":"So lương với mức mới","g":""},{"t":"Cộng doanh thu cả năm 2026","g":""},{"t":"Đổi thuế suất trên phần mềm","g":""}],"loi":"Gom lại, bạn rà hợp đồng và bảng giá. So lương từng người với mức mới. Cộng doanh thu cả năm 2026. Rồi đổi thuế suất trên phần mềm hóa đơn."},
-{"kieu":"cuoi","so":"","dau":"Vướng chỗ nào, hỏi AIAC","phu":"","hang":[],"loi":"Bạn đang vướng chỗ nào nhất? Nhắn AIAC soát giúp, gọi 0914 881 612."}],
-"loi_dang":"Sang năm 2027, tiền của bạn thay đổi ở mấy chỗ cùng lúc.\n\nHàng đang được giảm thuế còn 8% sẽ trở lại 10% từ ngày 1/1/2027, tính theo ngày giao hàng. Lương tối thiểu vùng tăng, ai đang nhận thấp hơn mức mới thì cần ký phụ lục. Hộ thu trên 1 đến 10 tỷ được chọn cách tính thuế cho kỳ 2027. Doanh thu năm không quá 10 tỷ còn được giảm 30% thuế thu nhập nếu đủ điều kiện.\n\nBạn đã rà hợp đồng và bảng giá chưa?",
-"can_cu":[{"y":"8% về 10%","nguon":"hàng hóa và dịch vụ đang được giảm thuế GTGT còn 8% sẽ về lại 10%"},{"y":"108 triệu","nguon":"phần chưa thuế chỉ còn khoảng 98,18 triệu"},{"y":"giảm 30%","nguon":"cá nhân cư trú kinh doanh có doanh thu năm không quá 10 tỷ được giảm 30% thuế thu nhập cá nhân từ kinh doanh"},{"y":"được chọn cách tính","nguon":"hộ có doanh thu trên 1 đến 10 tỷ được chọn tính thuế thu nhập cá nhân theo doanh thu hoặc theo thu nhập"}]}
+{
+ "tieu_de": "Sang năm 2027, giá bán, lương và thuế thay đổi ra sao?",
+ "canh": [
+  {
+   "kieu": "mo",
+   "so": "1/1/2027",
+   "dau": "Tiền của bạn thay đổi ra sao?",
+   "phu": "Tóm tắt tin thuế 15 ngày qua",
+   "hang": [],
+   "loi": "Sang năm 2027, cùng một món hàng, cùng một người làm, mà tiền bạn thu vào và chi ra đều khác trước. Khác chỗ nào, mình đi từng khoản, bắt đầu từ giá bán."
+  },
+  {
+   "kieu": "bang",
+   "so": "8% về 10%",
+   "dau": "Hết giảm thuế GTGT",
+   "phu": "Từ ngày 1/1/2027",
+   "hang": [
+    {
+     "t": "Hàng đang được giảm",
+     "g": "Về 10%"
+    },
+    {
+     "t": "Hàng đang 5% hoặc 0%",
+     "g": "Không đổi"
+    },
+    {
+     "t": "Tính theo",
+     "g": "Ngày giao hàng"
+    }
+   ],
+   "loi": "Giá bán khác vì hết đợt giảm thuế giá trị gia tăng. Hàng đang được giảm còn 8% thì từ ngày 1 tháng 1 trở lại 10%. Hàng đang 5% hay 0% thì không đổi. Nhìn vào ngày giao hàng, không nhìn ngày thu tiền.",
+   "noi": "Trả lời khoản đầu tiên vừa nêu: giá bán"
+  },
+  {
+   "kieu": "doi",
+   "so": "",
+   "dau": "Giá chốt 108 triệu đã gồm thuế",
+   "phu": "",
+   "hang": [
+    {
+     "t": "Giao trong 2026",
+     "g": "100 triệu"
+    },
+    {
+     "t": "Giao trong 2027",
+     "g": "98,18 triệu"
+    }
+   ],
+   "loi": "Vậy phần thuế tăng thêm ai chịu? Nếu giá đã chốt gồm thuế thì chính bạn chịu. Ví dụ chốt 108 triệu đã gồm thuế. Giao trong 2026, phần của bạn là 100 triệu. Giao trong 2027, chỉ còn khoảng 98,18 triệu.",
+   "noi": "Thuế tăng thì hỏi tiếp ai chịu phần chênh"
+  },
+  {
+   "kieu": "bang",
+   "so": "",
+   "dau": "Lương tối thiểu mới theo tháng",
+   "phu": "Từ ngày 1/1/2027",
+   "hang": [
+    {
+     "t": "Vùng 1",
+     "g": "5.700.000 đồng"
+    },
+    {
+     "t": "Vùng 2",
+     "g": "5.080.000 đồng"
+    },
+    {
+     "t": "Vùng 3",
+     "g": "4.450.000 đồng"
+    }
+   ],
+   "loi": "Bên thu là vậy, còn bên chi thì sao? Lương cũng lên từ ngày đó. Lương tối thiểu vùng 1 là 5.700.000 đồng một tháng. Ai làm đủ giờ mà lương còn thấp hơn mức mới của vùng, bạn ký phụ lục và sửa bảng lương tháng 1.",
+   "noi": "Xong bên thu, chuyển sang bên chi"
+  },
+  {
+   "kieu": "bang",
+   "so": "30%",
+   "dau": "Giảm thuế thu nhập",
+   "phu": "Doanh thu năm không quá 10 tỷ",
+   "hang": [
+    {
+     "t": "Áp dụng cho",
+     "g": "2026 và 2027"
+    },
+    {
+     "t": "Thuế GTGT",
+     "g": "Không giảm theo"
+    }
+   ],
+   "loi": "Giá và lương đều nặng hơn, nhưng có một khoản nhẹ đi. Công ty và hộ kinh doanh có doanh thu năm không quá 10 tỷ được giảm 30% thuế thu nhập, kèm vài điều kiện. Áp dụng cho 2026 và 2027. Đừng tự trừ vào thuế giá trị gia tăng.",
+   "noi": "Thu và chi đều nặng hơn, đây là khoản nhẹ đi"
+  },
+  {
+   "kieu": "doi",
+   "so": "",
+   "dau": "Hộ thu trên 1 đến 10 tỷ được chọn",
+   "phu": "",
+   "hang": [
+    {
+     "t": "Tính theo doanh thu",
+     "g": "Phần vượt 1 tỷ"
+    },
+    {
+     "t": "Tính theo thu nhập",
+     "g": "Phần lãi"
+    }
+   ],
+   "loi": "Riêng hộ kinh doanh thu trên 1 đến 10 tỷ, kỳ thuế 2027 còn được chọn cách tính: theo doanh thu, hoặc theo phần lãi. Năm 2026 lỡ vượt 3 tỷ thì khoan chọn, chờ hướng dẫn.",
+   "noi": "Vẫn là thuế thu nhập, riêng cho hộ kinh doanh"
+  },
+  {
+   "kieu": "ds",
+   "so": "",
+   "dau": "Việc cần làm ngay",
+   "phu": "",
+   "hang": [
+    {
+     "t": "Rà hợp đồng và bảng giá",
+     "g": ""
+    },
+    {
+     "t": "So lương với mức mới",
+     "g": ""
+    },
+    {
+     "t": "Cộng doanh thu cả năm 2026",
+     "g": ""
+    },
+    {
+     "t": "Đổi thuế suất trên phần mềm",
+     "g": ""
+    }
+   ],
+   "loi": "Từ ba khoản giá, lương và thuế đó, bạn có 4 việc. Rà hợp đồng và bảng giá để khỏi chịu phần chênh. So lương từng người với mức mới. Cộng doanh thu cả năm 2026 để biết mình thuộc nhóm nào. Rồi đổi thuế suất trên phần mềm hóa đơn.",
+   "noi": "Gom ba khoản giá, lương, thuế thành việc làm"
+  },
+  {
+   "kieu": "cuoi",
+   "so": "",
+   "dau": "Vướng chỗ nào, hỏi AIAC",
+   "phu": "",
+   "hang": [],
+   "loi": "Bạn đang vướng ở khoản nào, giá bán, lương hay thuế? Nhắn AIAC soát giúp, gọi 0914 881 612."
+  }
+ ],
+ "loi_dang": "Sang năm 2027, tiền của bạn thay đổi ở mấy chỗ cùng lúc.\n\nHàng đang được giảm thuế còn 8% sẽ trở lại 10% từ ngày 1/1/2027, tính theo ngày giao hàng. Lương tối thiểu vùng tăng, ai đang nhận thấp hơn mức mới thì cần ký phụ lục. Hộ thu trên 1 đến 10 tỷ được chọn cách tính thuế cho kỳ 2027. Doanh thu năm không quá 10 tỷ còn được giảm 30% thuế thu nhập nếu đủ điều kiện.\n\nBạn đã rà hợp đồng và bảng giá chưa?",
+ "can_cu": [
+  {
+   "y": "8% về 10%",
+   "nguon": "hàng hóa và dịch vụ đang được giảm thuế GTGT còn 8% sẽ về lại 10%"
+  },
+  {
+   "y": "108 triệu",
+   "nguon": "phần chưa thuế chỉ còn khoảng 98,18 triệu"
+  },
+  {
+   "y": "giảm 30%",
+   "nguon": "cá nhân cư trú kinh doanh có doanh thu năm không quá 10 tỷ được giảm 30% thuế thu nhập cá nhân từ kinh doanh"
+  },
+  {
+   "y": "được chọn cách tính",
+   "nguon": "hộ có doanh thu trên 1 đến 10 tỷ được chọn tính thuế thu nhập cá nhân theo doanh thu hoặc theo thu nhập"
+  }
+ ]
+}
