@@ -1,0 +1,41 @@
+name: Video theo yêu cầu
+on:
+  schedule:
+    - cron: '*/10 0-15,23 * * *' # từ 6 giờ tới 22 giờ 50 giờ Việt Nam, hỏi máy chủ AIAC có yêu cầu không
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: write
+concurrency: yeu-cau
+jobs:
+  lam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MAY: https://script.google.com/macros/s/AKfycbxPt7KYSufmCNCvLloiLLg-6Ob9khZx89l39YDNjrAGAWBdhfaiV7s5_akLLT8QjNTR/exec
+    steps:
+      - uses: actions/checkout@v5
+      - id: lay
+        run: node yeu-cau/may.mjs lay
+      - if: steps.lay.outputs.co == '1'
+        uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - if: steps.lay.outputs.co == '1'
+        uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - if: steps.lay.outputs.co == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
+          pip install -q faster-whisper soundfile numpy
+      - if: steps.lay.outputs.co == '1'
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', KIEU: '${{ steps.lay.outputs.kieu }}', CHO_PHUT: '30' }
+        run: bash yeu-cau/lam.sh "$KIEU"
+      - if: steps.lay.outputs.co == '1'
+        run: node yeu-cau/may.mjs nop
+      # Phim Chuyện nhà chị Tư thì ghi sổ để tập sau không trùng số, không lặp chuyện
+      - if: steps.lay.outputs.kieu == 'phim'
+        run: |
+          cd chuyen; node ghi.mjs; git config user.name aiac-video; git config user.email aiac-video@users.noreply.github.com
+          git add so.json kich-ban; git commit -qm "Ghi sổ tập mới"; git pull -q --rebase; git push -q
+      - if: failure() && steps.lay.outputs.co == '1'
+        run: node yeu-cau/may.mjs hong
