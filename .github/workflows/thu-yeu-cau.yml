@@ -2,7 +2,7 @@ name: Dựng thử video theo yêu cầu
 on:
   workflow_dispatch:
     inputs:
-      kieu: { description: 'tin, phim, hoặc ngan (video ngắn TikTok)', default: 'tin' }
+      kieu: { description: 'tin, phim, ngan (video ngắn TikTok), hoặc soat (chỉ thử khâu soát kịch bản)', default: 'tin' }
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,7 @@ jobs:
         with: { python-version: '3.12' }
       - env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', KIEU: '${{ inputs.kieu }}', XEM: '1' }
         run: |
+          if [ "$KIEU" = soat ]; then node yeu-cau/thu-soat.mjs > nhat-ky.txt 2>&1; exit; fi
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
           pip install -q faster-whisper soundfile numpy
           cp yeu-cau/mau-yc.json yc.json
