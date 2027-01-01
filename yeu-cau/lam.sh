@@ -6,5 +6,5 @@ set -euo pipefail
   if [ "$1" = phim ]; then
     node -e 'const f=require("fs"),y=JSON.parse(f.readFileSync("yc.json"));f.writeFileSync("chuyen/viec.json",JSON.stringify({canh:[{kieu:"mo",loi:y.nguon}]}))'
     (cd chuyen; rm -f phim.json; node viet.mjs); node yeu-cau/viet.mjs phim; node yeu-cau/may.mjs buoc 3; (cd chuyen; bash lam.sh); cp chuyen/video.mp4 video.mp4
-  else node yeu-cau/viet.mjs tin; node yeu-cau/may.mjs buoc 3; bash congso/lam.sh; fi
+  else node yeu-cau/viet.mjs tin; node yeu-cau/may.mjs buoc 3; bash dan/lam.sh; fi
 } > nhat-ky.txt 2>&1
