@@ -1,0 +1,23 @@
+{
+ "tieu_de": "Doanh thu 9 tỷ, làm sao bớt được 30 triệu tiền thuế?",
+ "nhan_vat": "Chị Lan",
+ "vi_du": ["9 tỷ", "100 triệu", "30 triệu", "70 triệu", "9,8 tỷ", "0,3 tỷ", "300 triệu", "10,1 tỷ"],
+ "canh": [
+  {"ai": "nu", "kieu": "moc", "noi": "câu hỏi của khách", "hang": [{"t": "Doanh thu cả năm", "g": "9 tỷ"}, {"t": "Tiền thuế", "g": "100 triệu"}], "cau": "Đóng ít hơn mà vẫn đúng luật?", "loi": "Doanh thu 9 tỷ, tiền thuế 100 triệu. Có cách nào đóng ít hơn mà vẫn đúng luật không?"},
+  {"ai": "nam", "kieu": "dap", "noi": "trả lời ngay câu hỏi", "hang": [{"t": "Bớt được", "g": "30 triệu"}], "loi": "Có! Bớt được tới 30 triệu."},
+  {"ai": "nu", "kieu": "chuyen", "noi": "kể chuyện người đang gặp đúng câu hỏi đó", "dau": "Chuyện của chị Lan", "hang": [{"t": "Bán cả năm", "g": "9 tỷ"}], "cau": "Được giảm thật hả?", "loi": "Chị Lan có công ty nhỏ, cả năm bán được 9 tỷ. Chị ấy được giảm thuế thật hả anh?"},
+  {"ai": "nam", "kieu": "the", "noi": "trả lời: ai được giảm", "dau": "Ai được giảm 30%?", "mau": "xanh", "hang": [{"t": "Áp dụng cho", "g": "2026 và 2027"}, {"t": "Công ty, hộ kinh doanh", "g": "không quá 10 tỷ"}], "chot": {"t": "Giảm thuế thu nhập", "g": "30%"}, "loi": "Thật chứ! Năm 2026 và 2027, công ty hay hộ kinh doanh có doanh thu cả năm không quá 10 tỷ, được giảm 30% thuế thu nhập."},
+  {"ai": "nu", "kieu": "hoi", "noi": "muốn biết ra bao nhiêu tiền", "mat": "vui", "cau": "Tính cụ thể ra sao?", "loi": "Tính cụ thể ra sao anh?"},
+  {"ai": "nam", "kieu": "tru", "noi": "tính ra tiền cho chị Lan", "dau": "Thuế của chị Lan", "mau": "do", "goc": {"t": "Thuế phải nộp", "g": "100 triệu"}, "bot": {"t": "Bớt", "g": "30 triệu", "nhan": "-30%"}, "con": {"t": "Còn nộp", "g": "70 triệu"}, "loi": "Thuế của chị Lan, sau khi trừ ưu đãi khác, là 100 triệu. Giảm 30%, tức là bớt 30 triệu. Chị Lan chỉ còn nộp 70 triệu."},
+  {"ai": "nu", "kieu": "hoi", "noi": "hỏi lại cho chắc", "mat": "vui", "cau": "Dưới 10 tỷ là yên tâm?", "loi": "Vậy cứ bán dưới 10 tỷ là yên tâm?"},
+  {"ai": "nam", "kieu": "the", "noi": "chưa đâu, mốc 10 tỷ tính nhiều khoản", "dau": "Mốc 10 tỷ tính những gì?", "mau": "do", "hang": [{"t": "Tiền bán hàng", "g": ""}, {"t": "Lãi tiền gửi", "g": ""}, {"t": "Thu nhập khác", "g": ""}], "loi": "Chưa đâu! Với công ty, mốc 10 tỷ gồm cả tiền bán hàng, lãi tiền gửi và thu nhập khác."},
+  {"ai": "nam", "kieu": "cong", "noi": "ví dụ vượt mốc vì lãi tiền gửi", "dau": "Vượt mốc lúc nào không hay", "mau": "do", "a": {"t": "Bán hàng", "g": "9,8 tỷ"}, "b": {"t": "Lãi tiền gửi", "g": "0,3 tỷ"}, "tong": {"t": "Tổng", "g": "10,1 tỷ"}, "moc": {"t": "mốc 10 tỷ", "g": "10 tỷ"}, "cau": "Không còn được giảm", "loi": "Bán 9,8 tỷ, thêm lãi tiền gửi 300 triệu, là thành 10,1 tỷ. Không còn được giảm nữa."},
+  {"ai": "nu", "kieu": "hoi", "noi": "lo lắng vì lỡ vượt", "mat": "lo", "cau": "Lỡ vượt thì sao?", "loi": "Lỡ trừ rồi mới biết mình vượt thì sao?"},
+  {"ai": "nam", "kieu": "the", "noi": "trả lời: vượt thì phải làm gì", "dau": "Nếu vượt 10 tỷ", "mau": "do", "hang": [{"t": "Nộp lại", "g": "phần đã giảm"}, {"t": "Riêng công ty có thể thêm", "g": "tiền chậm nộp"}], "loi": "Thì phải nộp lại phần đã giảm. Riêng công ty còn có thể bị tính thêm tiền chậm nộp."},
+  {"ai": "nu", "kieu": "hoi", "noi": "chuyển sang việc cần làm", "mat": "vui", "cau": "Giờ cần làm gì?", "loi": "Vậy giờ chị Lan cần làm gì?"},
+  {"ai": "nam", "kieu": "viec", "noi": "rút ra việc làm từ phần vừa giảng", "dau": "Chị Lan cần làm 2 việc", "hang": [{"t": "Cộng đủ doanh thu", "g": "của cả năm"}, {"t": "Tự trừ phần giảm", "g": "khi tạm nộp từng quý"}], "loi": "Hai việc thôi. Một, cộng đủ doanh thu cả năm. Hai, tự trừ phần giảm khi tạm nộp thuế từng quý. Còn hộ kinh doanh thì làm khi nộp tờ khai thuế."},
+  {"ai": "nu", "kieu": "cuoi", "noi": "một lời mời", "hang": [{"t": "Gửi video này cho", "g": "kế toán của bạn"}], "cau": "Cần tính thử, nhắn AIAC", "loi": "Gửi video này cho kế toán của bạn nhé. Cần tính thử, nhắn AIAC, 0914 881 612."}
+ ],
+ "loi_dang": "Doanh thu 9 tỷ, tiền thuế 100 triệu. Có cách nào đóng ít hơn mà vẫn đúng luật không?\n\nCó. Năm 2026 và 2027, công ty và hộ kinh doanh có doanh thu cả năm không quá 10 tỷ được giảm 30% thuế thu nhập. Như chị Lan trong video, thuế 100 triệu thì bớt 30 triệu, còn nộp 70 triệu.\n\nNhưng với công ty, mốc 10 tỷ tính cả lãi tiền gửi và thu nhập khác. Vượt mốc là không còn được giảm.\n\nNăm nay bạn đã cộng đủ các khoản này chưa?",
+ "can_cu": []
+}
