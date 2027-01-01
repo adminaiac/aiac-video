@@ -2,7 +2,7 @@ name: Dựng thử video theo yêu cầu
 on:
   workflow_dispatch:
     inputs:
-      kieu: { description: 'tin hoặc phim', default: 'tin' }
+      kieu: { description: 'tin, phim, hoặc ngan (video ngắn TikTok)', default: 'tin' }
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 > /dev/null
           pip install -q faster-whisper soundfile numpy
-          cp yeu-cau/mau-yc.json yc.json; bash yeu-cau/lam.sh "$KIEU"
+          cp yeu-cau/mau-yc.json yc.json
+          if [ "$KIEU" = ngan ]; then node -e 'const f=require("fs"),y=JSON.parse(f.readFileSync("yc.json"));y.ngan=1;f.writeFileSync("yc.json",JSON.stringify(y))'; KIEU=tin; fi
+          bash yeu-cau/lam.sh "$KIEU"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: thu-yeu-cau, path: "nhat-ky.txt\nviec.json\nnop.json\nchuyen/phim.json\nvideo.mp4", retention-days: 5 }
