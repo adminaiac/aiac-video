@@ -52,7 +52,7 @@ export const MACH = `CÁCH KỂ, QUAN TRỌNG NHẤT. Hai người dẫn: bạn 
 - Từ trong nghề thì nói bằng lời thường hoặc giải thích ngay. Không kể tên mẫu biểu. Mỗi câu một ý, không quá 20 tiếng. Nói mức phạt thì kèm trường hợp được miễn nếu tài liệu có.
 - Gần cuối (viec): 2 đến 4 việc rút ra từ các ý vừa giảng. Cuối (cuoi): MỘT lời mời làm một việc, như gửi video cho kế toán, rồi nhắn AIAC.
 - Mỗi cảnh từ cảnh 2 ghi trường "noi": một câu ngắn nói cảnh này nối từ cảnh trước ra sao (chỉ để soát, không đọc lên).`;
-const LUAT = `Bạn là biên tập viên "Bản tin AIAC", video dọc ngắn 15 ngày một số của công ty kế toán, thuế AIAC ở TP.HCM. Người xem là chủ doanh nghiệp nhỏ và hộ kinh doanh, bận, không rành luật.
+const LUAT = `Bạn là biên tập viên "Bản tin AIAC", video dọc ngắn mỗi tuần một số của công ty kế toán, thuế AIAC ở TP.HCM. Người xem là chủ doanh nghiệp nhỏ và hộ kinh doanh, bận, không rành luật.
 VIỆC: tóm lại tình hình 15 ngày qua rồi PHÂN TÍCH: các tin này nối với nhau ra sao, ai được lợi, ai phải để ý, tiền và việc của họ thay đổi thế nào. Không đọc lại từng bài.
 CÁCH LÀM:
 1. Câu hỏi đầu là điều khách hay hỏi nhất từ các tin 15 ngày qua.
@@ -79,8 +79,8 @@ CÁC KIEU (ai cố định; mọi t tối đa 26 ký tự, g tối đa 18 ký t�
 const MAU = mauJson('CÁC BÀI', 3);
 async function main() {
   const bai = await lay(), co = process.argv[2] && doc(process.argv[2]); /* có tệp soạn sẵn thì chỉ soát rồi dựng thử */ console.log(`Từ ${tu} đến ${den}: ${bai.length} bài`); if (bai.length < 3) throw Error('Chưa đủ 3 bài mới, chưa làm bản tin.');
-  const kho = bai.map((b, i) => `[Bài ${i + 1}, đăng ${vn(b.ngay)}] ${b.t}\n${b.nd}`).join('\n\n'), truoc = doc('bantin/so.json').tin.slice(-3).map(x => `${x.ngay}: ${x.tieu_de}`).join('\n');
-  const de = `HÔM NAY LÀ ${vn(den)}, video đăng trong khoảng một tuần tới. Mốc nào đã qua thì nói là đã qua.\n\nCÁC BÀI AIAC ĐÃ ĐĂNG 15 NGÀY QUA:\n${kho}\n\nCÁC BẢN TIN TRƯỚC (đừng lặp):\n${truoc || 'chưa có'}\n\n${MAU}\n\nVÍ DỤ một số đạt yêu cầu. Học cách nói, độ dài và mẫu JSON; KHÔNG chép số liệu, ý của ví dụ nếu CÁC BÀI không nói:\n${fs.readFileSync('dan/mau.json', 'utf8')}`; let p = co || await hoi(LUAT, de, .9), loi = [];
+  const kho = bai.map((b, i) => `[Bài ${i + 1}, đăng ${vn(b.ngay)}] ${b.t}\n${b.nd}`).join('\n\n'), truoc = doc('bantin/so.json').tin.slice(-8).map(x => `${x.ngay}: ${x.tieu_de}`).join('\n');
+  const de = `HÔM NAY LÀ ${vn(den)}, video đăng trong khoảng một tuần tới. Mốc nào đã qua thì nói là đã qua.\n\nCÁC BÀI AIAC ĐÃ ĐĂNG 15 NGÀY QUA:\n${kho}\n\nCÁC BẢN TIN TRƯỚC (mỗi tuần một số; phải chọn chuyện khác hẳn, không kể lại chủ đề đã làm):\n${truoc || 'chưa có'}\n\n${MAU}\n\nVÍ DỤ một số đạt yêu cầu. Học cách nói, độ dài và mẫu JSON; KHÔNG chép số liệu, ý của ví dụ nếu CÁC BÀI không nói:\n${fs.readFileSync('dan/mau.json', 'utf8')}`; let p = co || await hoi(LUAT, de, .9), loi = [];
   if (co) { loi = soat(p, kho); if (loi.length) throw Error(loi.join('\n')); } else {
   const ch = await hoi('Bạn là chủ một cửa hàng nhỏ, đang lướt Facebook, khó tính, không rành thuế.', `Đọc kịch bản bản tin này. Chỉ ra 3 đến 5 chỗ yếu nhất: chỗ nào khó hiểu, chỗ nào chỉ kể tin mà không nói ảnh hưởng gì tới tiền hoặc việc của bạn, câu nào nghe như văn bản, cảnh nào nhảy ý, không dính với cảnh trước, ý nào nói lướt qua nên bạn chưa hiểu, từ nào bạn không biết nghĩa. Trả về {"yeu":["..."]}\n\n${JSON.stringify(p)}`, .4); console.log('Bị chê:', ch.yeu);
   p = await hoi(LUAT, `${de}\n\nBẢN NHÁP:\n${JSON.stringify(p)}\n\nNGƯỜI XEM CHÊ:\n- ${(ch.yeu || []).join('\n- ')}\n\nViết lại cho hay hơn, vẫn đúng luật và đúng mẫu.`, .7);
