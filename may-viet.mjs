@@ -1,7 +1,12 @@
 // Hỏi máy viết miễn phí của Google. Máy này bận thì sang máy khác ngay, hết lượt trong ngày thì bỏ máy đó, cả bọn cùng bận thì chờ rồi quay vòng.
+import fs from 'node:fs';
 const G = 'https://generativelanguage.googleapis.com/v1beta/', H = { 'x-goog-api-key': (process.env.GEMINI_API_KEY || '').trim(), 'Content-Type': 'application/json' }, HET = Date.now() + (+process.env.CHO_PHUT || 45) * 6e4;
 const NHO = Date.now() + (+process.env.NHO_PHUT || 20) * 6e4; // máy nhỏ (lite) viết dở, chỉ dùng khi máy lớn bận quá lâu
 const nghi = ms => new Promise(r => setTimeout(r, ms)), so = m => parseFloat(m.slice(7)) - (/lite/.test(m) ? 100 : 0); let MAY = null;
+/** Bài học agent đánh giá rút ra từ lượt xem thật (hoc.json do máy chủ AIAC gửi kèm việc). Chỉ về cách kể, không thay luật */
+let KNN = []; try { KNN = JSON.parse(fs.readFileSync(new URL('./hoc.json', import.meta.url), 'utf8')); } catch {}
+export const KN = Array.isArray(KNN) && KNN.length ? `KINH NGHIỆM TỪ LƯỢT XEM CÁC VIDEO TRƯỚC, làm theo khi hợp; trái với luật nào ở trên thì bỏ kinh nghiệm, giữ luật:\n- ${KNN.slice(0, 5).join('\n- ')}\n\n` : '';
+
 export async function hoi(he, noi, nong = 1, nghiMs = 45000, tep = []) {
   if (!MAY) { const r = await fetch(G + 'models?pageSize=1000', { headers: H }); if (!r.ok) throw Error('Google báo lỗi ' + r.status); MAY = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(m => /^gemini-[\d.]+-flash(-lite)?$/.test(m)).sort((a, b) => so(b) - so(a)); console.log('Máy viết:', MAY.join(', ')); }
   for (let vong = 1; MAY.length; vong++) {
