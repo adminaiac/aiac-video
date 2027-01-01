@@ -1,6 +1,6 @@
 // node viet.mjs : viec.json (nội dung lấy từ bài chị đã duyệt) -> phim.json (kịch bản một tập Chuyện nhà chị Tư)
 // Viết, tự chê, viết lại, soát luật. Không đạt thì dừng, sáng mai chạy lại. Mỗi con số về luật phải có trong viec.json.
-import fs from "node:fs"; import { hoi } from '../may-viet.mjs';
+import fs from "node:fs"; import { hoi, KN } from '../may-viet.mjs';
 const doc = f => JSON.parse(fs.readFileSync(f, 'utf8')), V = doc('viec.json'), TH = doc('tinh-huong.json').ds, SO = fs.existsSync('so.json') ? doc('so.json') : { tap: [] };
 export const NEN = ['kho', 'phong', 'nha', 'duong', 'quan', 'cho', 'tiec', 'dem'], CAM = ['', 'giay', 'hopdong', 'tien', 'dienthoai', 'banh', 'vali', 'micro', 'denpin'], MAT = ['thuong', 'gian', 'soc', 'vui', 'lo'], LOAI = ['mo', 'thuong', 'ruot', 'goi', 'dung', 'viec', 'ket', 'moi'], AI = ['tu', 'ba', 'na', 'an', 'khach'];
 const chuan = s => String(s).normalize('NFC').toLowerCase().replace(/[“”"'‘’.,;:!?…()\-–]/g, ' ').replace(/\s+/g, ' ').trim(), tieng = s => chuan(s).split(' ').filter(Boolean).length;
@@ -59,7 +59,7 @@ const NAY = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day
 async function main() {
   const dung = new Set(SO.tap.map(x => x.tinh_huong)), con = TH.filter(x => !dung.has(x.id)), ds = (con.length >= 4 ? con : TH), so = (SO.tap.at(-1)?.so || 0) + 1;
   const truoc = SO.tap.slice(-6).map(x => `Tập ${x.so} "${x.ten}": ${x.tom_tat || ''}`).join('\n'), bo = SO.tap.at(-1)?.bo_lung;
-  const de = `HÔM NAY LÀ ${NAY}, phim đăng trong tuần tới. Hạn hay mức nào trong dữ kiện đã qua ngày thì chỉ được nói là chuyện đã qua.\n\nDỮ KIỆN (nguồn duy nhất về luật):\n${nguon}\n\nTÌNH HUỐNG chọn một cái hợp nhất với dữ kiện, rồi làm cho éo le hơn:\n${ds.map(x => `- ${x.id} (${x.nen}): ${x.keo}`).join('\n')}\n\nCÁC TẬP TRƯỚC (không lặp câu đùa, cách mở, kiểu rối):\n${truoc || 'chưa có'}\n${bo ? `\nTập trước bỏ lửng: "${bo}". Nếu dữ kiện có câu trả lời thì để nhân vật trả lời thật ngắn trong tập này; nếu không có thì đừng tự trả lời về luật.` : ''}\n\n${MAU}\n\nVÍ DỤ một tập đạt yêu cầu. Học cách gây cười, độ ngắn của câu và mẫu JSON; KHÔNG chép tình huống, câu đùa hay số liệu của ví dụ:\n${fs.readFileSync('mau-phim.json', 'utf8')}`;
+  const de = `${KN}HÔM NAY LÀ ${NAY}, phim đăng trong tuần tới. Hạn hay mức nào trong dữ kiện đã qua ngày thì chỉ được nói là chuyện đã qua.\n\nDỮ KIỆN (nguồn duy nhất về luật):\n${nguon}\n\nTÌNH HUỐNG chọn một cái hợp nhất với dữ kiện, rồi làm cho éo le hơn:\n${ds.map(x => `- ${x.id} (${x.nen}): ${x.keo}`).join('\n')}\n\nCÁC TẬP TRƯỚC (không lặp câu đùa, cách mở, kiểu rối):\n${truoc || 'chưa có'}\n${bo ? `\nTập trước bỏ lửng: "${bo}". Nếu dữ kiện có câu trả lời thì để nhân vật trả lời thật ngắn trong tập này; nếu không có thì đừng tự trả lời về luật.` : ''}\n\n${MAU}\n\nVÍ DỤ một tập đạt yêu cầu. Học cách gây cười, độ ngắn của câu và mẫu JSON; KHÔNG chép tình huống, câu đùa hay số liệu của ví dụ:\n${fs.readFileSync('mau-phim.json', 'utf8')}`;
   let p = null, loi = [];
   const goc = await hoi(LUAT, de + '\n\nViết 3 phương án thật khác nhau. Trả về {"phuong_an":[...]} với mỗi phần tử là một JSON theo mẫu trên.', 1.15), pa = (goc.phuong_an || [goc]).filter(x => x?.canh);
   if (!pa.length) throw Error('Máy viết không ra kịch bản.');
