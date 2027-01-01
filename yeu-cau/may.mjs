@@ -13,7 +13,7 @@ export function dich(nk) {
   if (/chỉ khớp \d+%|CHƯA ĐẠT/.test(nk)) return { loi: 'Giọng đọc hoặc hình chưa đạt khi máy tự soát.' }; return { loi: 'Máy dựng bị lỗi.' };
 }
 async function main() {
-  if (viec === 'lay') { const { yc } = await goi({ l: 'yc' }); if (yc) fs.writeFileSync('yc.json', JSON.stringify(yc)); fs.appendFileSync(process.env.GITHUB_OUTPUT, `co=${yc ? 1 : 0}\nkieu=${yc ? yc.kieu : ''}\n`); console.log(yc ? 'Có một yêu cầu.' : 'Chưa có yêu cầu nào.'); }
+  if (viec === 'lay') { const { yc } = await goi({ l: 'yc' }); if (yc) { fs.writeFileSync('yc.json', JSON.stringify(yc)); fs.writeFileSync('hoc.json', JSON.stringify(yc.hoc || [])); } fs.appendFileSync(process.env.GITHUB_OUTPUT, `co=${yc ? 1 : 0}\nkieu=${yc ? yc.kieu : ''}\n`); console.log(yc ? 'Có một yêu cầu.' : 'Chưa có yêu cầu nào.'); }
   else if (viec === 'buoc') await goi({ l: 'ycBuoc', id: id(), b: +so }, 2).catch(e => console.log('Chưa báo được tiến độ:', e.message));
   else if (viec === 'nop') { const v = JSON.parse(fs.readFileSync('nop.json', 'utf8')); await goi({ l: 'ycNop', id: id(), t: v.t, chu: v.chu, b: fs.readFileSync('video.mp4').toString('base64') }); console.log('Đã đưa video vào tab Duyệt.'); }
   else if (viec === 'hong') { const d = dich(fs.existsSync('nhat-ky.txt') ? fs.readFileSync('nhat-ky.txt', 'utf8') : ''); await goi({ l: 'ycHong', id: id(), ...d }); console.log('Chưa làm được:', d.loi); }
