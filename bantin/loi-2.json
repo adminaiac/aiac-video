@@ -1,0 +1,84 @@
+{
+ "giong": {
+  "nu": [
+   "Erinome",
+   "Southern Vietnamese (Saigon) accent, young professional woman presenter, bright, warm, lively, natural pace"
+  ],
+  "nam": [
+   "Charon",
+   "Southern Vietnamese (Saigon) accent, professional man, tax advisor, confident, friendly, natural pace"
+  ]
+ },
+ "loi": [
+  {
+   "ai": "nu",
+   "loi": "Doanh thu chín tỷ, tiền thuế một trăm triệu. Có cách nào đóng ít hơn mà vẫn đúng luật không?",
+   "cx": "curious, intrigued, hooking the viewer"
+  },
+  {
+   "ai": "nam",
+   "loi": "Có! Bớt được tới ba mươi triệu.",
+   "cx": "confident, happy reveal"
+  },
+  {
+   "ai": "nu",
+   "loi": "Chào các bạn. Đây là bản tin A, I, A, C.",
+   "cx": "bright, welcoming, smiling"
+  },
+  {
+   "ai": "nu",
+   "loi": "Chị Lan có công ty nhỏ, cả năm bán được chín tỷ. Chị ấy được giảm thuế thật hả anh?",
+   "cx": "friendly, curious, talking to a colleague"
+  },
+  {
+   "ai": "nam",
+   "loi": "Thật chứ! Năm hai nghìn không trăm hai mươi sáu và hai nghìn không trăm hai mươi bảy, công ty hay hộ kinh doanh có doanh thu cả năm không quá mười tỷ, được giảm ba mươi phần trăm thuế thu nhập.",
+   "cx": "warm, clear, reassuring"
+  },
+  {
+   "ai": "nu",
+   "loi": "Tính cụ thể ra sao anh?",
+   "cx": "curious, quick"
+  },
+  {
+   "ai": "nam",
+   "loi": "Thuế của chị Lan, sau khi trừ ưu đãi khác, là một trăm triệu. Giảm ba mươi phần trăm, tức là bớt ba mươi triệu. Chị Lan chỉ còn nộp bảy mươi triệu.",
+   "cx": "explaining step by step, unhurried"
+  },
+  {
+   "ai": "nu",
+   "loi": "Vậy cứ bán dưới mười tỷ là yên tâm?",
+   "cx": "relieved, light"
+  },
+  {
+   "ai": "nam",
+   "loi": "Chưa đâu! Với công ty, mốc mười tỷ gồm cả tiền bán hàng, lãi tiền gửi và thu nhập khác. Bán chín tỷ tám, thêm lãi tiền gửi ba trăm triệu, là thành mười tỷ một. Không còn được giảm nữa.",
+   "cx": "gentle warning, then serious"
+  },
+  {
+   "ai": "nu",
+   "loi": "Lỡ trừ rồi mới biết mình vượt thì sao?",
+   "cx": "worried, concerned"
+  },
+  {
+   "ai": "nam",
+   "loi": "Thì phải nộp lại phần đã giảm. Riêng công ty còn có thể bị tính thêm tiền chậm nộp.",
+   "cx": "calm, serious"
+  },
+  {
+   "ai": "nu",
+   "loi": "Vậy giờ chị Lan cần làm gì?",
+   "cx": "practical, eager"
+  },
+  {
+   "ai": "nam",
+   "loi": "Hai việc thôi. Một, cộng đủ doanh thu cả năm. Hai, tự trừ phần giảm khi tạm nộp thuế từng quý. Còn hộ kinh doanh thì nộp Mẫu số không một kèm tờ khai thuế.",
+   "cx": "helpful, clear"
+  },
+  {
+   "ai": "nu",
+   "loi": "Gửi video này cho kế toán của bạn nhé. Cần tính thử, nhắn A, I, A, C, không chín một bốn, tám tám một, sáu một hai.",
+   "cx": "warm, inviting"
+  }
+ ]
+}
