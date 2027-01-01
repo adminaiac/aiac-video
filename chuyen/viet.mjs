@@ -1,6 +1,6 @@
 // node viet.mjs : viec.json (nội dung lấy từ bài chị đã duyệt) -> phim.json (kịch bản một tập Chuyện nhà chị Tư)
 // Viết, tự chê, viết lại, soát luật. Không đạt thì dừng, sáng mai chạy lại. Mỗi con số về luật phải có trong viec.json.
-import fs from "node:fs"; import { hoi, KN } from '../may-viet.mjs';
+import fs from "node:fs"; import { hoi, KN } from '../may-viet.mjs'; import { soatKy } from '../soat-ky.mjs';
 const doc = f => JSON.parse(fs.readFileSync(f, 'utf8')), V = doc('viec.json'), TH = doc('tinh-huong.json').ds, SO = fs.existsSync('so.json') ? doc('so.json') : { tap: [] };
 export const NEN = ['kho', 'phong', 'nha', 'duong', 'quan', 'cho', 'tiec', 'dem'], CAM = ['', 'giay', 'hopdong', 'tien', 'dienthoai', 'banh', 'vali', 'micro', 'denpin'], MAT = ['thuong', 'gian', 'soc', 'vui', 'lo'], LOAI = ['mo', 'thuong', 'ruot', 'goi', 'dung', 'viec', 'ket', 'moi'], AI = ['tu', 'ba', 'na', 'an', 'khach'];
 const chuan = s => String(s).normalize('NFC').toLowerCase().replace(/[“”"'‘’.,;:!?…()\-–]/g, ' ').replace(/\s+/g, ' ').trim(), tieng = s => chuan(s).split(' ').filter(Boolean).length;
@@ -70,7 +70,7 @@ async function main() {
     loi = soat(p);
     if (!loi.length) {
       const k = await hoi('Bạn là người soát luật khắt khe. Chỉ dựa vào DỮ KIỆN, không dùng kiến thức riêng.', `HÔM NAY LÀ ${NAY}. Câu nào nói hạn hay mức đã qua ngày như thể còn hiệu lực cũng là sai.\n\nDỮ KIỆN:\n${nguon}\n\nKỊCH BẢN:\n${JSON.stringify({ ten: p.ten, tap_sau: p.tap_sau, canh: p.canh.map(c => ({ loi: c.loi.map(l => l.ai + ': ' + l.noi), viec: c.viec, giay: c.nguoi.map(g => g.chu).filter(Boolean) })) })}\n\nTìm mọi câu nói về thuế, luật, nghĩa vụ, con số, thời hạn, hậu quả mà dữ kiện KHÔNG nói, nói quá, bỏ mất điều kiện quan trọng, hoặc khiến người xem hiểu sai. Đây là phim hài: câu đùa, câu than, ý định sai của nhân vật (anh Ba, chị Tư, khách) KHÔNG tính là lỗi nếu một nhân vật khác bác lại hoặc cô An nói đúng ở bất kỳ cảnh nào sau đó. Chỉ bắt lỗi khi xem HẾT phim người xem vẫn hiểu sai luật, hoặc khi lời cô An, bé Na sai so với dữ kiện. Lời khuyên chung như giữ giấy tờ, hỏi lại trước khi làm thì không tính. Trả về {"sai":[{"cau":"...","vi_sao":"...","sua":"..."}]}, không có thì {"sai":[]}`, .1);
-      loi = (k.sai || []).map(x => `soát luật: "${x.cau}" ${x.vi_sao} Gợi ý: ${x.sua}`); if (!Array.isArray(k.sai)) loi = ['soát luật chưa trả lời rõ']; if (!loi.length) break;
+      loi = (k.sai || []).map(x => `soát luật: "${x.cau}" ${x.vi_sao} Gợi ý: ${x.sua}`); if (!Array.isArray(k.sai)) loi = ['soát luật chưa trả lời rõ']; if (!loi.length) loi = await soatKy({ hai: 1, kho: nguon, nay: NAY, dong: [p.ten, ...p.canh.flatMap(c => [...c.loi.map(l => l.ai + ': ' + l.noi), ...(c.viec || []).map(v => `chữ trên hình: ${v.a}, ${v.b}`)]), p.tap_sau] }); if (!loi.length) break;
     }
     console.log(`Vòng ${v + 1}, còn ${loi.length} lỗi:\n- ` + loi.join('\n- ')); if (v === 7) break;
     p = await hoi(LUAT, `${de}\n\nKỊCH BẢN ĐANG CÓ:\n${JSON.stringify(p)}\n\nPHẢI SỬA ĐỦ các lỗi sau, chỗ khác giữ nguyên, trả về cả JSON:\n- ${loi.join('\n- ')}`, .5);
