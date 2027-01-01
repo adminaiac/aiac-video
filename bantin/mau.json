@@ -90,24 +90,6 @@
    "noi": "Thu và chi đều nặng hơn, đây là khoản nhẹ đi"
   },
   {
-   "kieu": "doi",
-   "so": "",
-   "dau": "Hộ thu trên 1 đến 10 tỷ được chọn",
-   "phu": "",
-   "hang": [
-    {
-     "t": "Tính theo doanh thu",
-     "g": "Phần vượt 1 tỷ"
-    },
-    {
-     "t": "Tính theo thu nhập",
-     "g": "Phần lãi"
-    }
-   ],
-   "loi": "Riêng hộ kinh doanh thu trên 1 đến 10 tỷ, kỳ thuế 2027 còn được chọn cách tính: theo doanh thu, hoặc theo phần lãi. Năm 2026 lỡ vượt 3 tỷ thì khoan chọn, chờ hướng dẫn.",
-   "noi": "Vẫn là thuế thu nhập, riêng cho hộ kinh doanh"
-  },
-  {
    "kieu": "ds",
    "so": "",
    "dau": "Việc cần làm ngay",
@@ -130,7 +112,7 @@
      "g": ""
     }
    ],
-   "loi": "Từ ba khoản giá, lương và thuế đó, bạn có 4 việc. Rà hợp đồng và bảng giá để khỏi chịu phần chênh. So lương từng người với mức mới. Cộng doanh thu cả năm 2026 để biết mình thuộc nhóm nào. Rồi đổi thuế suất trên phần mềm hóa đơn.",
+   "loi": "Từ ba khoản giá, lương và thuế đó, bạn có 4 việc. Rà hợp đồng và bảng giá, để khỏi chịu phần chênh. So lương từng người với mức mới. Cộng doanh thu cả năm 2026, để biết mình có được giảm 30% không. Rồi đổi thuế suất trên phần mềm hóa đơn.",
    "noi": "Gom ba khoản giá, lương, thuế thành việc làm"
   },
   {
